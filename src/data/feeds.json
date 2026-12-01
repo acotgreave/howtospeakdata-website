@@ -33,6 +33,13 @@
   ],
   "chart-chat": [
     {
+      "title": "#77: Top Ten Charts in Movies",
+      "url": "https://www.youtube.com/watch?v=og9RwiLpvxo",
+      "date": "2026-12-10T16:00:00.000Z",
+      "status": "upcoming",
+      "thumb": "https://i.ytimg.com/vi/og9RwiLpvxo/maxresdefault.jpg"
+    },
+    {
       "title": "Chart Chat #76: Visualizing Elections",
       "url": "https://www.youtube.com/watch?v=S3WOv8qf7T4",
       "date": "2026-11-20",
@@ -65,6 +72,12 @@
   ],
   "newsletter": [
     {
+      "title": "Results: Which robot is winning the battle in YOUR head?",
+      "url": "https://howtospeakdata.substack.com/p/results-which-robot-is-winning-the",
+      "date": "2026-11-30",
+      "thumb": "https://substackcdn.com/image/fetch/$s_!dJ5Z!,w_800,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F862d0c50-408e-4c2b-b0fd-ddbf471a282e_1686x858.png"
+    },
+    {
       "title": "5 lessons from Hex Prompt that apply to all AI-BI developers",
       "url": "https://howtospeakdata.substack.com/p/5-lessons-from-hex-prompt-that-apply",
       "date": "2026-11-16",
@@ -87,12 +100,6 @@
       "url": "https://howtospeakdata.substack.com/p/make-with-ai-make-mistakes-with-ai",
       "date": "2026-10-08",
       "thumb": "https://substackcdn.com/image/fetch/$s_!02NJ!,w_800,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F44549831-5a93-4949-ac7a-300103547e6b_1920x1080.png"
-    },
-    {
-      "title": "I vibe-coded a web page. It spun up deeper thoughts.",
-      "url": "https://howtospeakdata.substack.com/p/i-vibe-coded-a-web-page-it-spun-up",
-      "date": "2026-10-01",
-      "thumb": "https://substackcdn.com/image/fetch/$s_!pVtA!,w_800,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb6c36f8c-a13a-452c-aa2a-505b782dbd61_2875x1613.png"
     }
   ]
 }
