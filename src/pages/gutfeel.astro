@@ -13,18 +13,54 @@ const authors: Record<string, string> = {
 const play = 'https://gutfeel.howtospeakdata.com/';
 ---
 <Base
-  title="The charts behind Gutfeel · How To Speak Data"
-  description="Why some Gutfeel days feel harder than others: the bars, pies and slope charts in the game, the perception science behind them, and how to build better charts yourself."
+  title="The Science Behind Gutfeel · How To Speak Data"
+  description="Why I built Gutfeel: the cognitive science of reading charts by eye, why pies and slopes are harder than bars, and playable examples to try it yourself."
 >
   <section class="gf-hero">
     <div class="wrap gf-narrow">
-      <p class="eyebrow">Gutfeel · The charts behind the game</p>
-      <h1 class="gf-h1">Why some days feel harder than others.</h1>
+      <p class="eyebrow">Why I built Gutfeel</p>
+      <h1 class="gf-h1">The Science Behind Gutfeel</h1>
       <p class="lede">
-        Every day, <a href={play}>Gutfeel</a> asks you to read a chart by eye. Bars on weekdays, pies on Saturday,
-        then-and-now on Sunday. If Saturdays feel tougher than Mondays, it isn't you. Each chart leans on a
-        different job for your eyes, and some of those jobs are much harder than others.
+        Every day, <a href={play}>Gutfeel</a> asks you to read a chart by eye. I built Gutfeel as a way to combine
+        the fun of games like Krillion and Wordle with cognitive science. Specifically, how our eyes process visual
+        clues in our environment.
       </p>
+      <p class="lede">
+        My name's Andy Cotgreave and I've been helping people see and understand data for 20 years. Here's how
+        Gutfeel works, and why the weekends (slopes and pies) are harder than the weekdays (bars).
+      </p>
+    </div>
+  </section>
+
+  <section class="section-gf">
+    <div class="wrap gf-narrow">
+      <p class="eyebrow">Preattentive attributes</p>
+      <h2 class="h2">Your eyes see things quickly, not always efficiently</h2>
+      <p class="lede">
+        Gutfeel asks you to interpret visual attributes like length (bars), slope (lines) and angle (pies). These
+        are all "preattentive" in that we see differences before we consciously look at them.
+      </p>
+      <p class="lede">
+        However, we are better at decoding some attributes than others. You probably find the bars easier to answer
+        accurately than the pies: that's because comparing lengths is something we do accurately. Comparing slices
+        of pie? We're not so good at that.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-gf section-gf--alt">
+    <div class="wrap gf-narrow">
+      <p class="eyebrow">Try it out</p>
+      <h2 class="h2">See it in action</h2>
+      <p class="lede">
+        Try it out. In the examples below, drag the bars to the numbers represented by the labels. Click "Check"
+        to check your answer.
+      </p>
+      <div class="gfx" data-kind="bars" data-given="100" data-answers="77,63,43,17"></div>
+      <p class="lede gfx-gap">Now try it on a pie chart:</p>
+      <div class="gfx" data-kind="pies" data-answers="83,67,29,13" data-ticks="true"></div>
+      <p class="lede gfx-gap">Harder, right? We can make the pies even harder by starting them rotated:</p>
+      <div class="gfx" data-kind="pies" data-answers="83,59,70,18" data-rotate="137,251,38,302"></div>
     </div>
   </section>
 
@@ -177,6 +213,198 @@ const play = 'https://gutfeel.howtospeakdata.com/';
     </div>
   </section>
 </Base>
+
+<script>
+  // Playable examples in Gutfeel's look. Each <div class="gfx"> says what to draw:
+  //   data-kind="bars" data-given="100" data-answers="77,63,43,17"   (the labels are the answers)
+  //   data-kind="pies" data-answers="83,67,29,13" data-ticks="true"   (slices start at the top)
+  //   data-kind="pies" data-answers="..." data-rotate="137,251,..."   (slices start at those angles, no ticks)
+  // Drag (or use the arrow keys), then Check. Reset starts again.
+  const NS = 'http://www.w3.org/2000/svg';
+  const h = (tag: string, cls = '', text = '') => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+  const s = (tag: string, attrs: Record<string, string | number>) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, String(attrs[k])); return e; };
+  const nums = (v?: string) => (v || '').split(',').filter(Boolean).map(Number);
+  const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+
+  type Item = { answer: number; value: number; set(v: number): void; reveal(): void; lock(on: boolean): void };
+
+  function controls(root: HTMLElement, items: Item[], start: number) {
+    const row = h('div', 'gfx-acts');
+    const check = h('button', 'gfx-btn', 'Check') as HTMLButtonElement;
+    const reset = h('button', 'gfx-btn gfx-btn--ghost', 'Reset') as HTMLButtonElement;
+    check.type = reset.type = 'button';
+    const out = h('p', 'gfx-out');
+    out.setAttribute('aria-live', 'polite');
+    check.addEventListener('click', () => {
+      items.forEach((it) => { it.lock(true); it.reveal(); });
+      const off = items.reduce((a, it) => a + Math.abs(it.value - it.answer), 0) / items.length;
+      out.textContent = `On average you were ${Math.round(off * 10) / 10} off.`;
+      check.disabled = true;
+    });
+    reset.addEventListener('click', () => { items.forEach((it) => { it.lock(false); it.set(start); }); out.textContent = ''; check.disabled = false; });
+    row.append(check, reset);
+    root.append(row, out);
+  }
+
+  // keyboard: arrows nudge by 1, with Shift by 5
+  function keys(el: HTMLElement | SVGElement, it: Item, lo: number, hi: number) {
+    el.addEventListener('keydown', (e: Event) => {
+      const k = (e as KeyboardEvent).key, step = (e as KeyboardEvent).shiftKey ? 5 : 1;
+      const d = k === 'ArrowRight' || k === 'ArrowUp' ? step : k === 'ArrowLeft' || k === 'ArrowDown' ? -step : 0;
+      if (!d || (el as any).dataset.locked) return;
+      e.preventDefault();
+      it.set(clamp(it.value + d, lo, hi));
+    });
+  }
+
+  function bars(root: HTMLElement) {
+    const given = Number(root.dataset.given), answers = nums(root.dataset.answers);
+    const max = given * 1.2, start = Math.round(given / 2);
+    const pct = (v: number) => `${(100 * v) / max}%`;
+    const chart = h('div', 'gfx-bars');
+    // each row: the label (the answer), with your result under it after Check, then the bar's track
+    const row = (label: string) => {
+      const r = h('div', 'gfx-row'), side = h('div', 'gfx-side'), res = h('span', 'gfx-res'), t = h('div', 'gfx-track');
+      side.append(h('span', 'gfx-lab', label), res);
+      r.append(side, t);
+      chart.append(r);
+      return { t, res };
+    };
+    const g = row(String(given));
+    const gb = h('div', 'gfx-bar gfx-bar--given');
+    gb.style.width = pct(given);
+    g.t.append(gb);
+    const items = answers.map((answer) => {
+      const { t, res } = row(String(answer));
+      const bar = h('div', 'gfx-bar');
+      const knob = h('span', 'gfx-knob');
+      const truth = h('span', 'gfx-truth');
+      knob.tabIndex = 0;
+      knob.setAttribute('role', 'slider');
+      knob.setAttribute('aria-label', `Bar labelled ${answer}`);
+      knob.setAttribute('aria-valuemin', '1');
+      knob.setAttribute('aria-valuemax', String(Math.round(max)));
+      t.append(bar, knob, truth);
+      const it: Item = {
+        answer, value: start,
+        set(v) { it.value = Math.round(v); bar.style.width = knob.style.left = pct(it.value); knob.setAttribute('aria-valuenow', String(it.value)); },
+        reveal() { truth.style.left = pct(answer); truth.hidden = false; res.textContent = it.value === answer ? 'spot on' : `you ${it.value}`; },
+        lock(on) { t.dataset.locked = knob.dataset.locked = on ? '1' : ''; if (!on) { truth.hidden = true; res.textContent = ''; } },
+      };
+      truth.hidden = true;
+      const at = (e: PointerEvent) => { const b = t.getBoundingClientRect(); it.set(clamp(((e.clientX - b.left) / b.width) * max, 1, max)); };
+      t.addEventListener('pointerdown', (e) => { if (t.dataset.locked) return; t.setPointerCapture(e.pointerId); at(e); knob.focus({ preventScroll: true }); });
+      t.addEventListener('pointermove', (e) => { if (t.hasPointerCapture(e.pointerId)) at(e); });
+      keys(knob, it, 1, Math.round(max));
+      it.set(start);
+      return it;
+    });
+    root.append(chart);
+    controls(root, items, start);
+  }
+
+  function pies(root: HTMLElement) {
+    const answers = nums(root.dataset.answers), rot = nums(root.dataset.rotate), ticks = root.dataset.ticks === 'true';
+    const C = 60, R = 46, start = 50;
+    const pt = (deg: number, r = R) => { const a = ((deg - 90) * Math.PI) / 180; return [C + r * Math.cos(a), C + r * Math.sin(a)]; };
+    const grid = h('div', 'gfx-pies');
+    const items = answers.map((answer, i) => {
+      const from = rot[i] || 0;
+      const cell = h('div', 'gfx-pie');
+      cell.append(h('span', 'gfx-pielab', `${answer}%`));
+      const svg = s('svg', { viewBox: '0 0 120 120', class: 'gfx-piesvg', tabindex: 0, role: 'slider', 'aria-label': `Pie labelled ${answer}%`, 'aria-valuemin': 1, 'aria-valuemax': 99 }) as SVGSVGElement;
+      svg.append(s('circle', { cx: C, cy: C, r: R, class: 'gfx-piebg' }));
+      if (ticks) for (const d of [0, 90, 180, 270]) { const [x1, y1] = pt(d, R + 3), [x2, y2] = pt(d, R + 9); svg.append(s('line', { x1, y1, x2, y2, class: 'gfx-tick' })); }
+      const slice = s('path', { class: 'gfx-slice' });
+      const edge = s('line', { class: 'gfx-edge' });
+      const knob = s('circle', { r: 5.5, class: 'gfx-pieknob' });
+      const truth = s('line', { class: 'gfx-pietruth' });
+      svg.append(slice, edge, truth, knob);
+      const res = h('span', 'gfx-res gfx-res--pie');
+      cell.append(svg, res);
+      grid.append(cell);
+      const it: Item = {
+        answer, value: start,
+        set(v) {
+          it.value = Math.round(v);
+          const end = from + it.value * 3.6, [x0, y0] = pt(from), [x1, y1] = pt(end);
+          slice.setAttribute('d', `M${C} ${C} L${x0} ${y0} A${R} ${R} 0 ${it.value > 50 ? 1 : 0} 1 ${x1} ${y1} Z`);
+          edge.setAttribute('x1', String(C)); edge.setAttribute('y1', String(C)); edge.setAttribute('x2', String(x1)); edge.setAttribute('y2', String(y1));
+          knob.setAttribute('cx', String(x1)); knob.setAttribute('cy', String(y1));
+          svg.setAttribute('aria-valuenow', String(it.value));
+        },
+        reveal() {
+          const [x, y] = pt(from + answer * 3.6, R + 4);
+          truth.setAttribute('x1', String(C)); truth.setAttribute('y1', String(C)); truth.setAttribute('x2', String(x)); truth.setAttribute('y2', String(y));
+          truth.style.display = '';
+          res.textContent = it.value === answer ? 'spot on' : `you ${it.value} · ${Math.abs(it.value - answer)} off`;
+        },
+        lock(on) { svg.dataset.locked = on ? '1' : ''; if (!on) { truth.style.display = 'none'; res.textContent = ''; } },
+      };
+      truth.style.display = 'none';
+      const at = (e: PointerEvent) => {
+        const b = svg.getBoundingClientRect();
+        const dx = e.clientX - (b.left + b.width / 2), dy = e.clientY - (b.top + b.height / 2);
+        const ang = ((Math.atan2(dx, -dy) * 180) / Math.PI + 360) % 360;
+        let v = (((ang - from) % 360) + 360) % 360 / 3.6;
+        if (it.value > 75 && v < 25) v = 99;   // don't wrap past the start line
+        else if (it.value < 25 && v > 75) v = 1;
+        it.set(clamp(v, 1, 99));
+      };
+      svg.addEventListener('pointerdown', (e) => { e.preventDefault(); if (svg.dataset.locked) return; svg.setPointerCapture(e.pointerId); at(e); });
+      svg.addEventListener('pointermove', (e) => { if (svg.hasPointerCapture(e.pointerId)) at(e); });
+      keys(svg, it, 1, 99);
+      it.set(start);
+      return it;
+    });
+    root.append(grid);
+    controls(root, items, start);
+  }
+
+  document.querySelectorAll<HTMLElement>('.gfx').forEach((el) => (el.dataset.kind === 'pies' ? pies(el) : bars(el)));
+</script>
+
+<style is:global>
+  /* playable examples: Gutfeel's own look (cream card, ink given, orange guesses) */
+  .gfx { background: #FFFFFF; border: 1px solid var(--hairline); border-radius: 16px; padding: 18px 18px 14px; margin: 18px 0 8px; }
+  .gfx-gap { margin-top: 28px; }
+  .gfx-bars { display: grid; gap: 10px; }
+  .gfx-row { display: grid; grid-template-columns: 58px minmax(0, 1fr); align-items: center; gap: 10px; }
+  .gfx-side { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.1; }
+  .gfx-lab { font: 700 15px var(--font-display); color: var(--ink); }
+  .gfx-side .gfx-res { font-size: 11px; }
+  .gfx-track { position: relative; height: 34px; border-left: 2px solid var(--ink); touch-action: pan-y; cursor: ew-resize; }
+  .gfx-track[data-locked="1"] { cursor: default; }
+  .gfx-track::after { content: ""; position: absolute; top: -5px; bottom: -5px; left: 83.333%; border-left: 1px dashed #D8D0C0; pointer-events: none; }
+  .gfx-bar { position: absolute; left: 0; top: 5px; height: 24px; background: #E8572A; border-radius: 0 5px 5px 0; }
+  .gfx-bar--given { background: var(--ink); }
+  .gfx-knob { position: absolute; top: 8px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: #FFFFFF; border: 3px solid #E8572A; box-sizing: border-box; }
+  .gfx-knob:focus-visible, .gfx-piesvg:focus-visible { outline: 3px solid #C2410C; outline-offset: 2px; }
+  .gfx-truth { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: var(--ink); border-radius: 2px; }
+  .gfx-res { font: 600 13px var(--font-body); color: #C2410C; white-space: nowrap; }
+  .gfx-pies { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .gfx-pie { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .gfx-pielab { font: 700 18px var(--font-display); color: var(--ink); }
+  .gfx-piesvg { width: 100%; max-width: 150px; height: auto; touch-action: none; cursor: grab; overflow: visible; }
+  .gfx-piesvg[data-locked="1"] { cursor: default; }
+  .gfx-piebg { fill: #ECE6DA; }
+  .gfx-tick { stroke: #8A8478; stroke-width: 2; stroke-linecap: round; }
+  .gfx-slice { fill: #E8572A; }
+  .gfx-edge { stroke: #FFFFFF; stroke-width: 1.5; }
+  .gfx-pieknob { fill: #FFFFFF; stroke: #E8572A; stroke-width: 3; }
+  .gfx-pietruth { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+  .gfx-res--pie { min-height: 18px; font-size: 12px; }
+  .gfx-acts { display: flex; gap: 10px; margin-top: 16px; }
+  .gfx-btn { font: 700 16px var(--font-display); height: 46px; padding: 0 22px; border-radius: 12px; border: 0; background: #E8572A; color: var(--ink); cursor: pointer; }
+  .gfx-btn:disabled { opacity: .45; cursor: default; }
+  .gfx-btn--ghost { background: transparent; border: 2px solid var(--ink); }
+  .gfx-out { margin: 10px 0 0; min-height: 22px; font-weight: 600; color: var(--ink); }
+  @media (max-width: 560px) {
+    .gfx { padding: 14px 12px 12px; }
+    .gfx-row { grid-template-columns: 52px minmax(0, 1fr); gap: 8px; }
+    .gfx-pies { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+  }
+</style>
 
 <style>
   .gf-hero { padding: 96px 0 56px; }
