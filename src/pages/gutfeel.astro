@@ -64,124 +64,7 @@ const play = 'https://gutfeel.howtospeakdata.com/';
     </div>
   </section>
 
-  <section class="section-gf">
-    <div class="wrap gf-narrow">
-      <p class="eyebrow">The ranking</p>
-      <h2 class="h2">Your eyes are better at some judgements than others.</h2>
-      <p class="lede">
-        In 1984, statisticians William Cleveland and Robert McGill tested how accurately people decode
-        different ways of drawing a number. The result is a ranking that still shapes good chart design:
-      </p>
-      <ol class="rank">
-        <li><span class="rank__bar" style="--w: 100%"></span><span class="rank__k">Position on a common scale</span></li>
-        <li><span class="rank__bar" style="--w: 86%"></span><span class="rank__k">Position on separate scales</span></li>
-        <li><span class="rank__bar" style="--w: 72%"></span><span class="rank__k">Length, direction, angle</span></li>
-        <li><span class="rank__bar" style="--w: 54%"></span><span class="rank__k">Area</span></li>
-        <li><span class="rank__bar" style="--w: 38%"></span><span class="rank__k">Volume, curvature</span></li>
-        <li><span class="rank__bar" style="--w: 24%"></span><span class="rank__k">Shading, colour saturation</span></li>
-      </ol>
-      <p class="note">Most accurate at the top. Bar lengths are illustrative, not measured.</p>
-      <p class="lede">
-        The higher up the list a chart's encoding sits, the closer people's readings get to the truth.
-        Gutfeel's three chart types sit at different places on it, which is why your scores vary by day.
-      </p>
-    </div>
-  </section>
-
-  <section class="section-gf section-gf--alt">
-    <div class="wrap gf-chart">
-      <svg class="gf-svg" viewBox="0 0 260 170" role="img" aria-label="A bar chart: one dark given bar and three orange bars sized against it">
-        <line x1="70" y1="12" x2="70" y2="150" class="ax" />
-        <line x1="70" y1="150" x2="250" y2="150" class="ax" />
-        <text x="62" y="35" class="lab">Given</text><rect x="71" y="22" width="110" height="20" class="given" />
-        <text x="62" y="67" class="lab">A</text><rect x="71" y="54" width="165" height="20" class="acc" />
-        <text x="62" y="99" class="lab">B</text><rect x="71" y="86" width="58" height="20" class="acc" />
-        <text x="62" y="131" class="lab">C</text><rect x="71" y="118" width="28" height="20" class="acc" />
-      </svg>
-      <div>
-        <p class="eyebrow">Monday to Friday</p>
-        <h2 class="h2">Bars: length from a shared baseline.</h2>
-        <p class="lede">
-          A bar chart turns numbers into lengths that all start from the same line. That's near the top of the
-          ranking, so bars are the easiest chart to read and the friendliest Gutfeel days.
-        </p>
-        <ul class="gf-list">
-          <li><b>Start at zero.</b> The length <em>is</em> the number. Cut the axis and a bar twice as long no longer means twice as much.</li>
-          <li><b>Give a reference.</b> Gutfeel shows one bar for real so you can size the rest against it. Good charts do the same with a target, an average or last year.</li>
-          <li><b>We see in ratios.</b> People judge "about twice as big" more naturally than "40 more". That's why Gutfeel scores bars on ratio: guessing half or double is equally wrong.</li>
-          <li><b>Sort them.</b> Ordered bars let the eye read the ranking for free.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="section-gf">
-    <div class="wrap gf-chart">
-      <svg class="gf-svg" viewBox="0 0 260 170" role="img" aria-label="A pie chart showing about 35 percent, with tick marks at the quarters">
-        <circle cx="130" cy="85" r="66" class="pie-bg" />
-        <path d="M130 85 L130 19 A66 66 0 0 1 183.4 123.8 Z" class="acc" />
-        <g class="tick">
-          <line x1="130" y1="13" x2="130" y2="5" /><line x1="202" y1="85" x2="210" y2="85" />
-          <line x1="130" y1="157" x2="130" y2="165" /><line x1="58" y1="85" x2="50" y2="85" />
-        </g>
-      </svg>
-      <div>
-        <p class="eyebrow">Saturday</p>
-        <h2 class="h2">Pies: angle, arc and area.</h2>
-        <p class="lede">
-          A slice can be read by its angle, the length of its curved edge or its area, and research by Drew Skau
-          and Robert Kosara suggests we lean on area and arc more than angle. All of those sit lower on the ranking
-          than length, so pies are harder to read precisely. That's your Saturday.
-        </p>
-        <ul class="gf-list">
-          <li><b>Pies do one job well:</b> showing a part of a whole, especially near a quarter, a half or three quarters.</li>
-          <li><b>Use the landmarks.</b> Gutfeel marks the quarters for exactly this reason. Anchor to the nearest one, then adjust.</li>
-          <li><b>Keep them simple.</b> Two or three slices, at most. To compare many categories, use bars.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="section-gf section-gf--alt">
-    <div class="wrap gf-chart">
-      <svg class="gf-svg" viewBox="0 0 260 170" role="img" aria-label="A slope chart: three lines from an earlier year on the left to a later year on the right">
-        <line x1="70" y1="20" x2="70" y2="145" class="ax" />
-        <line x1="190" y1="20" x2="190" y2="145" class="ax" />
-        <text x="70" y="163" class="yr">Then</text><text x="190" y="163" class="yr yr--now">Now</text>
-        <line x1="70" y1="110" x2="190" y2="40" class="ln" /><circle cx="70" cy="110" r="5" class="dot" /><circle cx="190" cy="40" r="5" class="dot-acc" />
-        <line x1="70" y1="60" x2="190" y2="75" class="ln" /><circle cx="70" cy="60" r="5" class="dot" /><circle cx="190" cy="75" r="5" class="dot-acc" />
-        <line x1="70" y1="130" x2="190" y2="120" class="ln" /><circle cx="70" cy="130" r="5" class="dot" /><circle cx="190" cy="120" r="5" class="dot-acc" />
-      </svg>
-      <div>
-        <p class="eyebrow">Sunday</p>
-        <h2 class="h2">Then and now: slope charts.</h2>
-        <p class="lede">
-          A slope chart puts two moments side by side on the same scale and joins each pair of points with a line.
-          You read each end by position, which is easy, and the change by the line's angle, which is harder.
-        </p>
-        <ul class="gf-list">
-          <li><b>Direction is instant.</b> Up or down jumps out. How <em>much</em> up or down takes more care.</li>
-          <li><b>Steepness depends on the scale.</b> Stretch the axis and every change looks dramatic. Check the numbers before you trust the angle.</li>
-          <li><b>Use them for before and after.</b> Two points in time, a handful of lines, labelled directly at the ends.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="section-gf">
-    <div class="wrap gf-narrow">
-      <p class="eyebrow">Take it to work</p>
-      <h2 class="h2">Four habits from the game.</h2>
-      <ol class="habits">
-        <li><b>Pick the chart for the comparison.</b> Comparing amounts: bars. Part of a whole: a simple pie or a stacked bar. Change over time: lines or slopes.</li>
-        <li><b>Climb the ranking.</b> When precision matters, choose position and length over angle, area and colour.</li>
-        <li><b>Give people a reference.</b> A target, an average or a given value turns a guess into a judgement.</li>
-        <li><b>Be honest with axes.</b> Bars start at zero. Slopes and lines need a scale that doesn't exaggerate.</li>
-      </ol>
-    </div>
-  </section>
-
-  <section id="books" class="section-gf section-gf--alt">
+  <section id="books" class="section-gf">
     <div class="wrap">
       <p class="eyebrow">Go further</p>
       <h2 class="h2">Want to build charts like these? Start here.</h2>
@@ -416,33 +299,6 @@ const play = 'https://gutfeel.howtospeakdata.com/';
   .gf-narrow-p { max-width: 680px; }
   .section-gf { padding: 72px 0; border-top: 1px solid var(--hairline); }
   .section-gf--alt { background: var(--paper-alt); }
-  .note { font-size: 14px; color: var(--muted); margin: -6px 0 22px; }
-
-  /* the ranking */
-  .rank { list-style: none; padding: 0; margin: 8px 0 18px; display: grid; gap: 8px; }
-  .rank li { display: grid; grid-template-columns: minmax(0, 1fr); position: relative; }
-  .rank__bar { grid-area: 1 / 1; height: 36px; width: var(--w); background: var(--pale-blue); border-radius: 2px; }
-  .rank li:first-child .rank__bar { background: #F6C3AE; }
-  .rank__k { grid-area: 1 / 1; align-self: center; padding: 0 12px; font-family: var(--font-display); font-weight: 600; font-size: 15px; color: var(--ink); }
-
-  /* chart sections */
-  .gf-chart { display: grid; grid-template-columns: 300px 1fr; gap: 56px; align-items: start; }
-  .gf-svg { width: 100%; height: auto; background: var(--white); border: 1px solid var(--hairline); border-radius: var(--radius-media); padding: 14px; }
-  .gf-svg .ax { stroke: var(--ink); stroke-width: 2; }
-  .gf-svg .lab { font: 600 11px var(--font-body); fill: var(--ink); text-anchor: end; }
-  .gf-svg .yr { font: 600 12px var(--font-body); fill: var(--ink); text-anchor: middle; }
-  .gf-svg .yr--now { fill: #C2410C; }
-  .gf-svg .given { fill: var(--ink); }
-  .gf-svg .acc { fill: #E8572A; }
-  .gf-svg .pie-bg { fill: var(--hairline); }
-  .gf-svg .tick line { stroke: var(--muted); stroke-width: 2; stroke-linecap: round; }
-  .gf-svg .ln { stroke: #E8572A; stroke-width: 3; stroke-linecap: round; }
-  .gf-svg .dot { fill: var(--ink); }
-  .gf-svg .dot-acc { fill: var(--white); stroke: #E8572A; stroke-width: 3; }
-  .gf-list { margin: 0; padding-left: 20px; display: grid; gap: 10px; }
-  .gf-list li, .habits li { font-size: 17px; line-height: 1.6; color: var(--body); }
-  .gf-list b, .habits b { color: var(--ink); }
-  .habits { margin: 0; padding-left: 22px; display: grid; gap: 12px; }
 
   /* books */
   .gf-books { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 12px; }
@@ -462,8 +318,6 @@ const play = 'https://gutfeel.howtospeakdata.com/';
   @media (max-width: 760px) {
     .gf-hero { padding: 56px 0 40px; }
     .section-gf { padding: 52px 0; }
-    .gf-chart { grid-template-columns: 1fr; gap: 24px; }
-    .gf-svg { max-width: 340px; }
     .gf-books { grid-template-columns: 1fr; }
     .gf-book { padding: 20px; }
     .gf-book__cover { width: 120px; height: 120px; }
