@@ -35,7 +35,8 @@
     {
       "title": "#77: Top Ten Charts in Movies",
       "url": "https://www.youtube.com/watch?v=og9RwiLpvxo",
-      "date": "2026-12-01",
+      "date": "2026-12-10T16:00:00.000Z",
+      "status": "upcoming",
       "thumb": "https://i.ytimg.com/vi/og9RwiLpvxo/maxresdefault.jpg"
     },
     {
@@ -61,6 +62,12 @@
       "url": "https://www.youtube.com/watch?v=0iCeXV0KvrE",
       "date": "2026-08-04",
       "thumb": "https://i.ytimg.com/vi/0iCeXV0KvrE/maxresdefault.jpg"
+    },
+    {
+      "title": "Chart Chat #72: Show and Tell",
+      "url": "https://www.youtube.com/watch?v=7bJ6F9JkFBQ",
+      "date": "2026-07-24",
+      "thumb": "https://i.ytimg.com/vi/7bJ6F9JkFBQ/maxresdefault.jpg"
     }
   ],
   "newsletter": [
