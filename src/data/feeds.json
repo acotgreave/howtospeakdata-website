@@ -35,8 +35,7 @@
     {
       "title": "#77: Top Ten Charts in Movies",
       "url": "https://www.youtube.com/watch?v=og9RwiLpvxo",
-      "date": "2026-12-10T16:00:00.000Z",
-      "status": "upcoming",
+      "date": "2026-12-01",
       "thumb": "https://i.ytimg.com/vi/og9RwiLpvxo/maxresdefault.jpg"
     },
     {
@@ -62,15 +61,15 @@
       "url": "https://www.youtube.com/watch?v=0iCeXV0KvrE",
       "date": "2026-08-04",
       "thumb": "https://i.ytimg.com/vi/0iCeXV0KvrE/maxresdefault.jpg"
-    },
-    {
-      "title": "Chart Chat #72: Show and Tell",
-      "url": "https://www.youtube.com/watch?v=7bJ6F9JkFBQ",
-      "date": "2026-07-24",
-      "thumb": "https://i.ytimg.com/vi/7bJ6F9JkFBQ/maxresdefault.jpg"
     }
   ],
   "newsletter": [
+    {
+      "title": "The Top Ten Charts from the Movies",
+      "url": "https://howtospeakdata.substack.com/p/the-top-ten-charts-from-the-movies",
+      "date": "2026-12-08",
+      "thumb": "https://substackcdn.com/image/fetch/$s_!Yso7!,w_800,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F679e4377-f517-4a5a-bd7c-24b70e2f989d_950x534.png"
+    },
     {
       "title": "Results: Which robot is winning the battle in YOUR head?",
       "url": "https://howtospeakdata.substack.com/p/results-which-robot-is-winning-the",
@@ -94,12 +93,6 @@
       "url": "https://howtospeakdata.substack.com/p/claudes-desktop-app-a-ux-that-needs",
       "date": "2026-10-22",
       "thumb": "https://substack-post-media.s3.amazonaws.com/public/images/bbba4bc0-9d20-4980-9626-128992ed45f2_713x397.png"
-    },
-    {
-      "title": "Make With AI, Make Mistakes With AI",
-      "url": "https://howtospeakdata.substack.com/p/make-with-ai-make-mistakes-with-ai",
-      "date": "2026-10-08",
-      "thumb": "https://substackcdn.com/image/fetch/$s_!02NJ!,w_800,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F44549831-5a93-4949-ac7a-300103547e6b_1920x1080.png"
     }
   ]
 }
