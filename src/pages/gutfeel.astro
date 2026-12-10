@@ -27,7 +27,7 @@ const play = 'https://gutfeel.howtospeakdata.com/';
       </p>
       <p class="lede">
         My name's Andy Cotgreave and I've been helping people see and understand data for 20 years. Here's how
-        Gutfeel works, and why the weekends (slopes and pies) are harder than the weekdays (bars).
+        Gutfeel works, and why the week gets harder as it goes, from Monday's bars to Sunday's pie.
       </p>
     </div>
   </section>
@@ -53,14 +53,30 @@ const play = 'https://gutfeel.howtospeakdata.com/';
       <p class="eyebrow">Try it out</p>
       <h2 class="h2">See it in action</h2>
       <p class="lede">
-        Try it out. In the examples below, drag the bars to the numbers represented by the labels. Click "Check"
-        to check your answer.
+        Try it out. Each example below is one of Gutfeel's charts, but this time the numbers are given: drag each
+        shape to the number on its label. Click "Check" to see how close you got. They go in the order of the
+        week, so they should get harder as you go down the page.
       </p>
+      <h3 class="gfx-h">Bars</h3>
+      <p class="lede gfx-p">Drag each bar to the length its label says. The black bar is 100.</p>
       <div class="gfx" data-kind="bars" data-given="100" data-answers="77,63,43,17"></div>
-      <p class="lede gfx-gap">Now try it on a pie chart:</p>
+      <h3 class="gfx-h">Then and now</h3>
+      <p class="lede gfx-p">Each line starts at its "then" number. Drag the right-hand end up or down to its "now" number.</p>
+      <div class="gfx" data-kind="slopes" data-then="20,45,62,80" data-answers="70,30,55,90"></div>
+      <h3 class="gfx-h">Circles</h3>
+      <p class="lede gfx-p">The black circle is 100. Drag each circle to the size its label says. It's the area that counts, not the width.</p>
+      <div class="gfx" data-kind="circles" data-given="100" data-answers="64,40,25,9"></div>
+      <h3 class="gfx-h">Colour ramp</h3>
+      <p class="lede gfx-p">Slide along each cell to set its colour against the key: far left is 0, far right is 100.</p>
+      <div class="gfx" data-kind="heat" data-given="100" data-answers="75,50,30,10"></div>
+      <h3 class="gfx-h">Pies</h3>
+      <p class="lede gfx-p">Drag the edge of each slice round to the share on its label.</p>
       <div class="gfx" data-kind="pies" data-answers="83,67,29,13" data-ticks="true"></div>
       <p class="lede gfx-gap">Harder, right? We can make the pies even harder by starting them rotated:</p>
       <div class="gfx" data-kind="pies" data-answers="83,59,70,18" data-rotate="137,251,38,302"></div>
+      <h3 class="gfx-h">One pie</h3>
+      <p class="lede gfx-p">Sunday's chart. The slices go clockwise from 12 o'clock, in the order of the key. Drag the white dots round the edge to share the pie out.</p>
+      <div class="gfx" data-kind="parts" data-answers="45,25,18,12"></div>
     </div>
   </section>
 
@@ -102,6 +118,10 @@ const play = 'https://gutfeel.howtospeakdata.com/';
   //   data-kind="bars" data-given="100" data-answers="77,63,43,17"   (the labels are the answers)
   //   data-kind="pies" data-answers="83,67,29,13" data-ticks="true"   (slices start at the top)
   //   data-kind="pies" data-answers="..." data-rotate="137,251,..."   (slices start at those angles, no ticks)
+  //   data-kind="slopes" data-then="20,45,62,80" data-answers="70,30,55,90"   (0 to 100; drag the right ends)
+  //   data-kind="circles" data-given="100" data-answers="64,40,25,9"   (sized by area)
+  //   data-kind="heat" data-given="100" data-answers="75,50,30,10"   (colour from white at 0 to darkest at the given)
+  //   data-kind="parts" data-answers="45,25,18,12"   (one pie; the answers add up to 100)
   // Drag (or use the arrow keys), then Check. Reset starts again.
   const NS = 'http://www.w3.org/2000/svg';
   const h = (tag: string, cls = '', text = '') => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
@@ -244,7 +264,244 @@ const play = 'https://gutfeel.howtospeakdata.com/';
     controls(root, items, start);
   }
 
-  document.querySelectorAll<HTMLElement>('.gfx').forEach((el) => (el.dataset.kind === 'pies' ? pies(el) : bars(el)));
+  // Then and now: four lines on a 0 to 100 scale. The left ends are fixed; drag each right end to its label.
+  function slopes(root: HTMLElement) {
+    const then = nums(root.dataset.then), answers = nums(root.dataset.answers);
+    const W = 380, H = 240, X0 = 92, X1 = 248, top = 16, bot = 224;
+    const y = (v: number) => bot - ((bot - top) * v) / 100;
+    const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'gfx-slopes' }) as SVGSVGElement;
+    for (const v of [0, 50, 100]) {
+      svg.append(s('line', { x1: X0 - 6, x2: X1 + 6, y1: y(v), y2: y(v), class: 'gfx-grid' }));
+      const t = s('text', { x: 8, y: y(v) + 4, class: 'gfx-axis' }); t.textContent = String(v); svg.append(t);
+    }
+    for (const [x, word] of [[X0, 'then'], [X1, 'now']] as const) { const t = s('text', { x, y: H - 2, class: 'gfx-axis', 'text-anchor': 'middle' }); t.textContent = word; svg.append(t); }
+    const items = answers.map((answer, i) => {
+      const from = then[i];
+      const line = s('line', { x1: X0, y1: y(from), x2: X1, class: 'gfx-sline' });
+      const truth = s('line', { x1: X0, y1: y(from), x2: X1, y2: y(answer), class: 'gfx-struth' });
+      const dot0 = s('circle', { cx: X0, cy: y(from), r: 5, class: 'gfx-sdot0' });
+      const l0 = s('text', { x: X0 - 10, y: y(from) + 4, class: 'gfx-slab', 'text-anchor': 'end' }); l0.textContent = String(from);
+      const knob = s('circle', { cx: X1, r: 8, class: 'gfx-sknob', tabindex: 0, role: 'slider', 'aria-label': `Line from ${from}: drag to ${answer}`, 'aria-valuemin': 0, 'aria-valuemax': 100 });
+      const lab = s('text', { x: X1 + 14, class: 'gfx-slab' }); lab.textContent = `→ ${answer}`;
+      svg.append(line, truth, dot0, l0, knob, lab);
+      const it: Item = {
+        answer, value: from,
+        set(v) {
+          it.value = Math.round(Number.isNaN(v) ? from : v);
+          const yy = y(it.value);
+          line.setAttribute('y2', String(yy)); knob.setAttribute('cy', String(yy));
+          lab.setAttribute('y', String(yy + 5));
+          knob.setAttribute('aria-valuenow', String(it.value));
+        },
+        reveal() { truth.style.display = ''; lab.textContent = `→ ${answer} · ${it.value === answer ? 'spot on' : `you ${it.value}`}`; },
+        lock(on) { knob.dataset.locked = on ? '1' : ''; if (!on) { truth.style.display = 'none'; lab.textContent = `→ ${answer}`; } },
+      };
+      truth.style.display = 'none';
+      knob.addEventListener('pointerdown', (e) => {
+        if (knob.dataset.locked) return;
+        e.preventDefault(); knob.setPointerCapture(e.pointerId);
+      });
+      knob.addEventListener('pointermove', (e) => {
+        if (!knob.hasPointerCapture(e.pointerId)) return;
+        const b = svg.getBoundingClientRect(), py = ((e.clientY - b.top) / b.height) * H;
+        it.set(clamp(((bot - py) / (bot - top)) * 100, 0, 100));
+      });
+      keys(knob, it, 0, 100);
+      it.set(from);
+      return it;
+    });
+    root.append(svg);
+    // each line starts where it began, so Reset puts it back there
+    controls(root, items, NaN);
+  }
+
+  // Circles: the black one is the given; drag out from each circle's centre to size it. Area is the value.
+  function circles(root: HTMLElement) {
+    const given = Number(root.dataset.given), answers = nums(root.dataset.answers);
+    const R = 50, start = given / 2;
+    const rOf = (v: number) => R * Math.sqrt(v / given);
+    const grid = h('div', 'gfx-circs');
+    const cell = (label: string) => {
+      const c = h('div', 'gfx-circ');
+      const svg = s('svg', { viewBox: '0 0 120 120', class: 'gfx-circsvg' }) as SVGSVGElement;
+      c.append(h('span', 'gfx-pielab', label), svg);
+      grid.append(c);
+      return { c, svg };
+    };
+    const g = cell(String(given));
+    g.svg.append(s('circle', { cx: 60, cy: 60, r: R, class: 'gfx-cgiven' }));
+    const items = answers.map((answer) => {
+      const { c, svg } = cell(String(answer));
+      const disc = s('circle', { cx: 60, cy: 60, class: 'gfx-cdisc' });
+      const truth = s('circle', { cx: 60, cy: 60, r: rOf(answer), class: 'gfx-ctruth' });
+      const knob = s('circle', { cx: 60, r: 6, class: 'gfx-pieknob' });
+      svg.append(disc, truth, knob);
+      svg.setAttribute('tabindex', '0'); svg.setAttribute('role', 'slider'); svg.setAttribute('aria-label', `Circle labelled ${answer}`);
+      const res = h('span', 'gfx-res gfx-res--pie');
+      c.append(res);
+      const max = given * 1.4;
+      const it: Item = {
+        answer, value: start,
+        set(v) { it.value = Math.round(v); const r = rOf(it.value); disc.setAttribute('r', String(r)); knob.setAttribute('cy', String(60 - r)); svg.setAttribute('aria-valuenow', String(it.value)); },
+        reveal() { truth.style.display = ''; res.textContent = it.value === answer ? 'spot on' : `you ${it.value}`; },
+        lock(on) { svg.dataset.locked = on ? '1' : ''; if (!on) { truth.style.display = 'none'; res.textContent = ''; } },
+      };
+      truth.style.display = 'none';
+      const at = (e: PointerEvent) => {
+        const b = svg.getBoundingClientRect(), k = 120 / b.width;
+        const r = Math.hypot((e.clientX - b.left) * k - 60, (e.clientY - b.top) * k - 60);
+        it.set(clamp(given * (r / R) ** 2, 1, max));
+      };
+      svg.addEventListener('pointerdown', (e) => { e.preventDefault(); if (svg.dataset.locked) return; svg.setPointerCapture(e.pointerId); at(e); });
+      svg.addEventListener('pointermove', (e) => { if (svg.hasPointerCapture(e.pointerId)) at(e); });
+      keys(svg, it, 1, Math.round(max));
+      it.set(start);
+      return it;
+    });
+    root.append(grid);
+    controls(root, items, start);
+  }
+
+  // Colour ramp: white at 0, through orange, to the darkest shade at the given value, mixed in OKLab
+  const toLin = (c: number) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+  const toGam = (c: number) => (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055);
+  const lab = (hex: string) => {
+    const n = parseInt(hex.slice(1), 16);
+    const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => toLin(v / 255));
+    const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b), q = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+    return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * q, 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * q, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * q];
+  };
+  const STOPS = ['#FDFBF7', '#E8572A', '#7C2D12'].map(lab);
+  const mix = (t: number) => { const x = clamp(t, 0, 1) * 2, k = Math.min(Math.floor(x), 1), f = x - k; return STOPS[k].map((a, j) => a + (STOPS[k + 1][j] - a) * f); };
+  const rampCss = (t: number) => {
+    const [L, A, B] = mix(t);
+    const l = (L + 0.3963377774 * A + 0.2158037573 * B) ** 3, m = (L - 0.1055613458 * A - 0.0638541728 * B) ** 3, q = (L - 0.0894841775 * A - 1.291485548 * B) ** 3;
+    const rgb = [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * q, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * q, -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * q];
+    return `rgb(${rgb.map((c) => Math.round(clamp(toGam(clamp(c, 0, 1)), 0, 1) * 255)).join(',')})`;
+  };
+  const inkOn = (t: number) => (mix(t)[0] < 0.62 ? '#FFFFFF' : '#1B1B1F');
+
+  function heat(root: HTMLElement) {
+    const given = Number(root.dataset.given), answers = nums(root.dataset.answers), start = given / 2, PAD = 12;
+    const col = h('div', 'gfx-heat');
+    const g = h('div', 'gfx-hcell');
+    g.append(h('span', 'gfx-hname', String(given)), h('span', 'gfx-hnote', 'darkest'));
+    g.style.background = rampCss(1); g.style.color = inkOn(1);
+    col.append(g);
+    const items = answers.map((answer) => {
+      const c = h('div', 'gfx-hcell gfx-hcell--live');
+      const res = h('span', 'gfx-hnote'), you = h('span', 'gfx-hyou', 'you');
+      const right = h('span', 'gfx-hright');
+      right.append(res, you);
+      you.hidden = true;
+      c.append(h('span', 'gfx-hname', String(answer)), right);
+      c.tabIndex = 0; c.setAttribute('role', 'slider'); c.setAttribute('aria-label', `Cell labelled ${answer}`);
+      col.append(c);
+      const paint = (v: number) => { c.style.background = rampCss(v / given); c.style.color = inkOn(v / given); };
+      const it: Item = {
+        answer, value: start,
+        set(v) { it.value = Math.round(v); paint(it.value); c.setAttribute('aria-valuenow', String(it.value)); },
+        // your colour stays in a small swatch; the cell turns the true colour
+        reveal() { you.style.background = rampCss(it.value / given); you.style.color = inkOn(it.value / given); you.hidden = false; paint(answer); res.textContent = it.value === answer ? 'spot on' : `you ${it.value}`; },
+        lock(on) { c.dataset.locked = on ? '1' : ''; if (!on) { res.textContent = ''; you.hidden = true; paint(it.value); } },
+      };
+      const at = (e: PointerEvent) => { const b = c.getBoundingClientRect(); it.set(clamp(((e.clientX - b.left - PAD) / (b.width - 2 * PAD)) * given, 1, given)); };
+      c.addEventListener('pointerdown', (e) => { if (c.dataset.locked) return; c.setPointerCapture(e.pointerId); at(e); });
+      c.addEventListener('pointermove', (e) => { if (c.hasPointerCapture(e.pointerId)) at(e); });
+      keys(c, it, 1, given);
+      it.set(start);
+      return it;
+    });
+    const key = h('div', 'gfx-key');
+    const strip = h('div', 'gfx-strip');
+    strip.style.background = `linear-gradient(90deg, ${Array.from({ length: 13 }, (_, k) => rampCss(k / 12)).join(', ')})`;
+    const ends = h('div', 'gfx-ends');
+    ends.append(h('span', '', '0'), h('span', '', String(given)));
+    key.append(strip, ends);
+    root.append(col, key);
+    controls(root, items, start);
+  }
+
+  // One pie: four slices in order clockwise from 12 o'clock. Drag the three white dots between them.
+  function parts(root: HTMLElement) {
+    const answers = nums(root.dataset.answers);
+    const C = 100, R = 82, n = answers.length;
+    const pt = (pct: number, r = R) => { const a = ((pct * 3.6 - 90) * Math.PI) / 180; return [C + r * Math.cos(a), C + r * Math.sin(a)]; };
+    const SHADES = ['#E8572A', '#F08A5D', '#F6B794', '#FBDCC8'];
+    const wrap = h('div', 'gfx-parts');
+    const svg = s('svg', { viewBox: '0 0 200 200', class: 'gfx-partsvg' }) as SVGSVGElement;
+    const legend = h('div', 'gfx-plegend');
+    wrap.append(svg, legend);
+    const paths = answers.map((_, i) => { const p = s('path', { fill: SHADES[i % SHADES.length], stroke: '#FFFFFF', 'stroke-width': 1.5 }); svg.append(p); return p; });
+    const truths = answers.slice(0, -1).map(() => { const l = s('line', { class: 'gfx-pietruth' }); l.style.display = 'none'; svg.append(l); return l; });
+    const evenly = () => answers.slice(0, -1).map((_, i) => Math.round((100 * (i + 1)) / n));
+    let cuts = evenly();   // the running totals at each dot
+    const knobs = cuts.map((_, k) => {
+      const kn = s('circle', { r: 8, class: 'gfx-pknob', tabindex: 0, role: 'slider', 'aria-label': `Edge between slice ${k + 1} and slice ${k + 2}` });
+      svg.append(kn);
+      return kn;
+    });
+    const rows = answers.map((a, i) => {
+      const r = h('div', 'gfx-prow'), chip = h('span', 'gfx-chip'), res = h('span', 'gfx-res');
+      chip.style.background = SHADES[i % SHADES.length];
+      r.append(chip, h('span', 'gfx-pielab', `${a}%`), res);
+      legend.append(r);
+      return res;
+    });
+    const share = (i: number) => (i === n - 1 ? 100 : cuts[i]) - (i === 0 ? 0 : cuts[i - 1]);
+    let locked = false;
+    const draw = () => {
+      paths.forEach((p, i) => {
+        const a = i === 0 ? 0 : cuts[i - 1], b = i === n - 1 ? 100 : cuts[i];
+        const [x0, y0] = pt(a), [x1, y1] = pt(b);
+        p.setAttribute('d', `M${C} ${C} L${x0} ${y0} A${R} ${R} 0 ${b - a > 50 ? 1 : 0} 1 ${x1} ${y1} Z`);
+      });
+      knobs.forEach((kn, k) => { const [x, y] = pt(cuts[k]); kn.setAttribute('cx', String(x)); kn.setAttribute('cy', String(y)); kn.setAttribute('aria-valuenow', String(share(k))); });
+    };
+    // a dot pushes its neighbours along rather than stopping at them (every slice keeps at least 1%)
+    const move = (k: number, v: number) => {
+      const m = cuts.length;
+      cuts[k] = Math.round(clamp(v, k + 1, 100 - (m - k)));
+      for (let j = k + 1; j < m; j++) cuts[j] = Math.max(cuts[j], cuts[j - 1] + 1);
+      for (let j = k - 1; j >= 0; j--) cuts[j] = Math.min(cuts[j], cuts[j + 1] - 1);
+      draw();
+    };
+    knobs.forEach((kn, k) => {
+      kn.addEventListener('pointerdown', (e) => { if (locked) return; e.preventDefault(); kn.setPointerCapture(e.pointerId); });
+      kn.addEventListener('pointermove', (e) => {
+        if (!kn.hasPointerCapture(e.pointerId)) return;
+        const b = svg.getBoundingClientRect(), sc = 200 / b.width;
+        const dx = (e.clientX - b.left) * sc - C, dy = (e.clientY - b.top) * sc - C;
+        move(k, (((Math.atan2(dx, -dy) * 180) / Math.PI + 360) % 360) / 3.6);
+      });
+      kn.addEventListener('keydown', (e) => {
+        const d = e.key === 'ArrowRight' || e.key === 'ArrowUp' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? -1 : 0;
+        if (!d || locked) return;
+        e.preventDefault(); move(k, cuts[k] + d * (e.shiftKey ? 5 : 1));
+      });
+    });
+    const items: Item[] = answers.map((answer, i) => ({
+      answer,
+      get value() { return share(i); },
+      set() { if (i === 0) { cuts = evenly(); draw(); } },
+      reveal() {
+        const v = share(i);
+        rows[i].textContent = v === answer ? 'spot on' : `you ${v}`;
+        if (i < n - 1) {
+          const tot = answers.slice(0, i + 1).reduce((x, y) => x + y, 0), [x, y] = pt(tot, R + 6);
+          truths[i].setAttribute('x1', String(C)); truths[i].setAttribute('y1', String(C)); truths[i].setAttribute('x2', String(x)); truths[i].setAttribute('y2', String(y));
+          truths[i].style.display = '';
+        }
+      },
+      lock(on) { locked = on; svg.dataset.locked = on ? '1' : ''; if (!on) { rows[i].textContent = ''; if (truths[i]) truths[i].style.display = 'none'; } },
+    } as Item));
+    draw();
+    root.append(wrap);
+    controls(root, items, 0);
+  }
+
+  const KINDS: Record<string, (el: HTMLElement) => void> = { bars, pies, slopes, circles, heat, parts };
+  document.querySelectorAll<HTMLElement>('.gfx').forEach((el) => (KINDS[el.dataset.kind || 'bars'] || bars)(el));
 </script>
 
 <style is:global>
@@ -282,10 +539,52 @@ const play = 'https://gutfeel.howtospeakdata.com/';
   .gfx-btn:disabled { opacity: .45; cursor: default; }
   .gfx-btn--ghost { background: transparent; border: 2px solid var(--ink); }
   .gfx-out { margin: 10px 0 0; min-height: 22px; font-weight: 600; color: var(--ink); }
+  .gfx-h { font: 700 22px var(--font-display); color: var(--ink); margin: 36px 0 4px; }
+  .gfx-p { margin-top: 0; }
+  /* then and now */
+  .gfx-slopes { display: block; width: 100%; max-width: 460px; height: auto; margin: 0 auto; overflow: visible; user-select: none; }
+  .gfx-grid { stroke: #ECE6DA; stroke-width: 1; }
+  .gfx-axis { font: 600 11px var(--font-body); fill: #8A8478; }
+  .gfx-sline { stroke: #E8572A; stroke-width: 3; stroke-linecap: round; }
+  .gfx-struth { stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 5 4; }
+  .gfx-sdot0 { fill: var(--ink); }
+  .gfx-sknob { fill: #FFFFFF; stroke: #E8572A; stroke-width: 3; cursor: ns-resize; touch-action: none; }
+  .gfx-sknob:focus-visible { outline: none; stroke: #C2410C; stroke-width: 5; }
+  .gfx-slab { font: 700 13px var(--font-display); fill: var(--ink); }
+  .gfx-sres { font: 600 11px var(--font-body); fill: #C2410C; }
+  /* circles */
+  .gfx-circs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+  .gfx-circ { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .gfx-circsvg { width: 100%; max-width: 130px; height: auto; touch-action: none; cursor: grab; overflow: visible; }
+  .gfx-circsvg:focus-visible { outline: 3px solid #C2410C; outline-offset: 2px; }
+  .gfx-cgiven { fill: var(--ink); }
+  .gfx-cdisc { fill: #E8572A; }
+  .gfx-ctruth { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 5 4; }
+  /* colour ramp */
+  .gfx-heat { display: grid; gap: 6px; }
+  .gfx-hcell { height: 48px; border-radius: 10px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; }
+  .gfx-hcell--live { cursor: ew-resize; touch-action: none; box-shadow: inset 0 0 0 1px rgba(27,27,31,.12); }
+  .gfx-hcell--live:focus-visible { outline: 3px solid #C2410C; outline-offset: 2px; }
+  .gfx-hname { font: 700 17px var(--font-display); }
+  .gfx-hnote { font: 600 13px var(--font-body); }
+  .gfx-hright { display: flex; align-items: center; gap: 10px; }
+  .gfx-hyou { width: 40px; height: 30px; border-radius: 7px; display: grid; place-items: center; font: 700 11px var(--font-body); box-shadow: 0 0 0 2px rgba(255,255,255,.9), 0 0 0 3px rgba(27,27,31,.25); }
+  .gfx-key { margin-top: 12px; display: grid; gap: 4px; }
+  .gfx-strip { height: 14px; border-radius: 7px; box-shadow: inset 0 0 0 1px rgba(27,27,31,.12); }
+  .gfx-ends { display: flex; justify-content: space-between; font: 700 12px var(--font-body); color: #6B655B; }
+  /* one pie */
+  .gfx-parts { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .gfx-partsvg { width: 100%; max-width: 260px; height: auto; overflow: visible; user-select: none; }
+  .gfx-pknob { fill: #FFFFFF; stroke: var(--ink); stroke-width: 2.5; cursor: grab; touch-action: none; }
+  .gfx-pknob:focus-visible { outline: none; stroke: #C2410C; stroke-width: 4; }
+  .gfx-plegend { display: grid; gap: 8px; }
+  .gfx-prow { display: flex; align-items: center; gap: 10px; }
+  .gfx-chip { width: 18px; height: 18px; border-radius: 4px; box-shadow: inset 0 0 0 1px rgba(27,27,31,.12); }
   @media (max-width: 560px) {
     .gfx { padding: 14px 12px 12px; }
     .gfx-row { grid-template-columns: 52px minmax(0, 1fr); gap: 8px; }
     .gfx-pies { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+    .gfx-circs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
 </style>
 
