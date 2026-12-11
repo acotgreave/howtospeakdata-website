@@ -16,11 +16,12 @@ const play = 'https://gutfeel.howtospeakdata.com/';
   title="The Science Behind Gutfeel · How To Speak Data"
   description="Why I built Gutfeel: the cognitive science of reading charts by eye; why pies and slopes are harder than bars; and playable examples to try it yourself."
 >
+  <style is:inline set:html={`@font-face { font-family: 'Bricolage Grotesque'; font-weight: 800; font-display: swap; src: url(${asset('fonts/bricolage-800-latin.woff2')}) format('woff2'); }`}></style>
   <section class="gf-hero">
     <img class="gf-hero__bg" src={asset('gutfeel-bg.svg')} alt="" aria-hidden="true">
     <div class="wrap gf-narrow">
       <p class="eyebrow">Why I built Gutfeel</p>
-      <h1 class="gf-h1">The Science Behind Gutfeel</h1>
+      <h1 class="gf-h1">The Science Behind <span class="gf-word">gutfeel</span></h1>
       <p class="lede">
         I built Gutfeel to combine the fun of games like Krillion and Wordle with cognitive science. Specifically, how our eyes process visual
         "encodings" (bars, lines, areas, etc).
@@ -598,8 +599,10 @@ const play = 'https://gutfeel.howtospeakdata.com/';
   }
   .gf-h1 {
     font-weight: 800; font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.05;
-    letter-spacing: -0.02em; color: var(--ink); margin-bottom: 24px;
+    letter-spacing: -0.02em; color: var(--blue); margin-bottom: 24px;
   }
+  /* the game's own wordmark font, just for its name */
+  .gf-word { font-family: 'Bricolage Grotesque', var(--font-display); font-size: 1.12em; letter-spacing: -0.035em; color: #1B1B1F; } /* the game's own ink */
   .gf-narrow { max-width: 760px; }
   .gf-narrow-p { max-width: 680px; }
   .section-gf { padding: 72px 0; border-top: 1px solid var(--hairline); }
