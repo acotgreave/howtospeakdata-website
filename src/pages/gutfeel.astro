@@ -14,7 +14,7 @@ const play = 'https://gutfeel.howtospeakdata.com/';
 ---
 <Base
   title="The Science Behind Gutfeel · How To Speak Data"
-  description="Why I built Gutfeel: the cognitive science of reading charts by eye, why pies and slopes are harder than bars, and playable examples to try it yourself."
+  description="Why I built Gutfeel: the cognitive science of reading charts by eye; why pies and slopes are harder than bars; and playable examples to try it yourself."
 >
   <section class="gf-hero">
     <img class="gf-hero__bg" src={asset('gutfeel-bg.svg')} alt="" aria-hidden="true">
@@ -22,13 +22,11 @@ const play = 'https://gutfeel.howtospeakdata.com/';
       <p class="eyebrow">Why I built Gutfeel</p>
       <h1 class="gf-h1">The Science Behind Gutfeel</h1>
       <p class="lede">
-        Every day, <a href={play}>Gutfeel</a> asks you to read a chart by eye. I built Gutfeel as a way to combine
-        the fun of games like Krillion and Wordle with cognitive science. Specifically, how our eyes process visual
-        clues in our environment.
+        I built Gutfeel to combine the fun of games like Krillion and Wordle with cognitive science. Specifically, how our eyes process visual
+        "encodings" (bars, lines, areas, etc).
       </p>
       <p class="lede">
-        My name's Andy Cotgreave and I've been helping people see and understand data for 20 years. Here's how
-        Gutfeel works, and why the week gets harder as it goes, from Monday's bars to Sunday's pie.
+        My name's Andy Cotgreave and I've been helping people see and understand data for 20 years. Let me explain how Gutfeel works, and why the puzzles get harder through the week.
       </p>
     </div>
   </section>
@@ -42,7 +40,7 @@ const play = 'https://gutfeel.howtospeakdata.com/';
         are all "preattentive" in that we see differences before we consciously look at them.
       </p>
       <p class="lede">
-        However, we are better at decoding some attributes than others. You probably find the bars easier to answer
+        However, while we can see differences in each type, we don't decode them (ie work out their values) with equal ease. You probably find the bars easier to answer
         accurately than the pies: that's because comparing lengths is something we do accurately. Comparing slices
         of pie? We're not so good at that.
       </p>
@@ -62,13 +60,13 @@ const play = 'https://gutfeel.howtospeakdata.com/';
       <p class="lede gfx-p">Drag each bar to the length its label says. The black bar is 100.</p>
       <div class="gfx" data-kind="bars" data-given="100" data-answers="77,63,43,17"></div>
       <h3 class="gfx-h">Then and now</h3>
-      <p class="lede gfx-p">Each line starts at its "then" number. Drag the right-hand end up or down to its "now" number.</p>
+      <p class="lede gfx-p">Each line starts at its "then" number. Drag the right-hand end up or down to its "now" number. This is called a "slope chart."</p>
       <div class="gfx" data-kind="slopes" data-then="20,45,62,80" data-answers="70,30,55,90"></div>
       <h3 class="gfx-h">Circles</h3>
-      <p class="lede gfx-p">The black circle is 100. Drag each circle to the size its label says. It's the area that counts, not the width.</p>
+      <p class="lede gfx-p">The black circle is 100. Drag each circle to the size its label says. It's the area that counts, not the width. It's getting harder, right? We can see if a circle is bigger or smaller than another one, but we find it very hard to say by how much.</p>
       <div class="gfx" data-kind="circles" data-given="100" data-answers="64,40,25,9"></div>
       <h3 class="gfx-h">Colour ramp</h3>
-      <p class="lede gfx-p">Slide along each cell to set its colour against the key: far left is 0, far right is 100.</p>
+      <p class="lede gfx-p">Slide along each cell to set its colour against the key: far left is 0, far right is 100. Harder still?</p>
       <div class="gfx" data-kind="heat" data-given="100" data-answers="75,50,30,10"></div>
       <h3 class="gfx-h">Pies</h3>
       <p class="lede gfx-p">Drag the edge of each slice round to the share on its label.</p>
