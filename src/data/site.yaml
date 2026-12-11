@@ -10,9 +10,13 @@
 # ─────────────────────────────────────────────────────────────
 
 site:
-  title: "Andy Cotgreave: Keynote Speaker on AI and data"
+  title: "Andy Cotgreave: Keynote Speaker on AI and Data"
   description: "Andy Cotgreave is an author, independent data industry expert and keynote speaker. He's spent twenty years helping people enjoy, not endure, data."
   email: andy@howtospeakdata.com
+  # Cloudflare Web Analytics (cookie-free visitor counts). In the Cloudflare dashboard go to
+  # Web Analytics → Add a site → howtospeakdata.com, then paste the "token" from the snippet here.
+  # Leave as "" to turn analytics off.
+  cloudflare_analytics_token: "41337983f3f54d2e83d8a276ec716981"
 
 links:
   book: https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1p0qUydPTMO3RcjmcLY5Vw37-KiAuzNtrpuIF1clypBsru3p6l2uKK_EcFu4OqUElF9TsqWOcq

@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Base from '../layouts/Base.astro';
-import { site, pick } from '../lib/site';
+import { site, pick, asset } from '../lib/site';
 
 type Img = { default: ImageMetadata };
 const covers = import.meta.glob<Img>('../assets/books/*', { eager: true });
@@ -17,6 +17,7 @@ const play = 'https://gutfeel.howtospeakdata.com/';
   description="Why I built Gutfeel: the cognitive science of reading charts by eye, why pies and slopes are harder than bars, and playable examples to try it yourself."
 >
   <section class="gf-hero">
+    <img class="gf-hero__bg" src={asset('gutfeel-bg.svg')} alt="" aria-hidden="true">
     <div class="wrap gf-narrow">
       <p class="eyebrow">Why I built Gutfeel</p>
       <h1 class="gf-h1">The Science Behind Gutfeel</h1>
@@ -589,7 +590,14 @@ const play = 'https://gutfeel.howtospeakdata.com/';
 </style>
 
 <style>
-  .gf-hero { padding: 96px 0 56px; }
+  .gf-hero { position: relative; isolation: isolate; overflow: hidden; padding: 96px 0 56px; }
+  /* the Gutfeel sign-up collage, faint, fading out into the page below */
+  .gf-hero__bg {
+    position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%;
+    object-fit: cover; object-position: center top; opacity: .18; pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent);
+    mask-image: linear-gradient(to bottom, #000 35%, transparent);
+  }
   .gf-h1 {
     font-weight: 800; font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.05;
     letter-spacing: -0.02em; color: var(--ink); margin-bottom: 24px;
