@@ -45,8 +45,8 @@ links:
 
 hero:
   eyebrow: "Andy Cotgreave: Keynote Speaker on AI and data"
-  heading: "Twenty years helping people enjoy, not endure, data."
-  sub: "I care about  data communication, and how it is infused by science, history, philosophy, and more. I consider deeply how AI impacts our world. Conference organisers book me for the same reason: your audience will leave informed, educated and entertained. "
+  heading: "Help your people enjoy, not endure, data."
+  sub: "Your teams have important things to say with data. AI can make the charts, but it can't make anyone care. I'll help your teams say it so people listen, understand and remember, using ideas from science, history and philosophy. Whether it's a keynote, a workshop, a partnership or a private project, your people will leave informed, educated and entertained."
   # Photo collage (1–3 photos): the first is the large tile on the left; with 3, the other two stack on the right.
   #   image: a file name in src/assets/photos/   position: crop focus ("x% y%")
   #   zoom: optional, e.g. 1.3 to enlarge the photo within its tile
