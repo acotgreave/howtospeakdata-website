@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Feeds from '../components/Feeds.astro';
+import Books from '../components/Books.astro';
+import { site, page } from '../lib/site';
+const l = site.learn;
+---
+<Base title={l.title} description={l.description}>
+  <PageHero eyebrow={l.eyebrow} heading={l.heading} sub={l.sub}>
+    <a href={site.links.newsletter} target="_blank" rel="noopener" class="btn btn--lg btn--primary btn--on-dark">Get the newsletter</a>
+  </PageHero>
+
+  <section id="content" class="section">
+    <div class="wrap">
+      <p class="eyebrow">Latest</p>
+      <h2 class="h2 content__h2">{site.content.heading}</h2>
+      <Feeds />
+    </div>
+  </section>
+
+  <section id="books" class="section section--alt">
+    <div class="wrap">
+      <p class="eyebrow">Books</p>
+      {site.books_intro && <p class="lede books__intro">{site.books_intro}</p>}
+      <Books />
+    </div>
+  </section>
+
+  <section class="section section--bordered">
+    <div class="wrap">
+      <p class="eyebrow">A game</p>
+      <h2 class="h2">{l.gutfeel.title}</h2>
+      <p class="lede">{l.gutfeel.text}</p>
+      <div class="btn-row">
+        <a href={l.gutfeel.play_url} target="_blank" rel="noopener" class="btn btn--primary">Play today's Gutfeel</a>
+        <a href={page('gutfeel')} class="btn btn--outline">The science behind it</a>
+      </div>
+    </div>
+  </section>
+</Base>

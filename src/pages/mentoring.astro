@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Quote from '../components/Quote.astro';
+import { site } from '../lib/site';
+const m = site.mentoring;
+---
+<Base
+  title={m.title}
+  description={m.description}
+  contact={{ eyebrow: 'By application', heading: m.form_heading, text: m.form_text, preset: 'Presentation mentoring', hideTypes: true, messageLabel: 'Tell me about the presentation', messagePlaceholder: 'What is it, when is it, who will be in the room, and what has to happen as a result?', submitLabel: 'Send application' }}
+>
+  <PageHero eyebrow={m.eyebrow} heading={m.heading} sub={m.sub}>
+    <a href="#contact" class="btn btn--lg btn--primary btn--on-dark">Apply for mentoring</a>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h2 class="h2">{m.work_heading}</h2>
+      <div class="three-col three-col--wide">
+        {m.work.map((w: any, i: number) => (
+          <div class="tile">
+            <span class="tile__num">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="h3">{w.title}</h3>
+            <p>{w.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap">
+      <p class="eyebrow">Options</p>
+      <h2 class="h2">{m.ways_heading}</h2>
+      <div class="two-col two-col--tight">
+        {m.ways.map((w: any) => (
+          <div class="tile tile--way">
+            <h3 class="h3">{w.title}</h3>
+            <p>{w.text}</p>
+            {w.price && <p class="tile__price">{w.price}</p>}
+          </div>
+        ))}
+      </div>
+      <p class="lede note">{m.note}</p>
+    </div>
+  </section>
+
+  <section class="section section--testimonials">
+    <div class="wrap">
+      <Quote quote={m.quote.quote} name={m.quote.name} large />
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,21 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { site, pick } from '../lib/site';
+type Img = { default: ImageMetadata };
+const covers = import.meta.glob<Img>('../assets/books/*', { eager: true });
+---
+<div class="two-col two-col--tight">
+  {site.books.map((b: any) => (
+    <a href={b.url} target="_blank" rel="noopener" class="book">
+      {b.cover
+        ? <Image src={pick(covers, b.cover).default} alt={`${b.title} cover`} width={320} class="book__cover" />
+        : <span class="book__cover book__cover--fallback" aria-hidden="true">{b.title}</span>}
+      <span>
+        <span class="book__title">{b.title}</span>
+        <span class="book__text">{b.text}</span>
+        <span class="book__link">{b.link_label}</span>
+      </span>
+    </a>
+  ))}
+</div>

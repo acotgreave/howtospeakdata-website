@@ -1,0 +1,8 @@
+---
+interface Props { quote: string; name: string; large?: boolean }
+const { quote, name, large = false } = Astro.props;
+---
+<figure class:list={['quote', { 'quote--large': large }]}>
+  <blockquote>{quote}</blockquote>
+  <figcaption>{name}</figcaption>
+</figure>

@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Quote from '../components/Quote.astro';
+import { site } from '../lib/site';
+const w = site.workshops;
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'Course',
+  name: w.course.name,
+  description: w.description,
+  provider: { '@type': 'Person', name: 'Andy Cotgreave' },
+}];
+---
+<Base
+  title={w.title}
+  description={w.description}
+  jsonLd={jsonLd}
+  contact={{ eyebrow: 'Book a workshop', heading: w.form_heading, text: w.form_text, preset: 'Workshop or training' }}
+>
+  <PageHero eyebrow={w.eyebrow} heading={w.heading} sub={w.sub}>
+    <a href="#contact" class="btn btn--lg btn--primary btn--on-dark">Book a workshop</a>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap two-col">
+      <div>
+        <p class="eyebrow">The workshop</p>
+        <h2 class="h2">{w.course.name}</h2>
+        <p class="bestfor"><strong>Format</strong> {w.course.format}</p>
+        <p class="lede">{w.course.text}</p>
+        <p class="lede">{w.course.audience}</p>
+      </div>
+      <div class="takeaways">
+        <h3 class="h3">{w.takeaways_heading}</h3>
+        <ul class="ticks">
+          {w.takeaways.map((t: string) => <li>{t}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap">
+      <p class="eyebrow">Outline</p>
+      <h2 class="h2">{w.modules_heading}</h2>
+      <div class="four-col">
+        {w.modules.map((m: any, i: number) => (
+          <div class="tile">
+            <span class="tile__num">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="h3">{m.title}</h3>
+            <ul class="dots">
+              {m.points.map((pt: string) => <li>{pt}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--testimonials">
+    <div class="wrap two-col two-col--tight">
+      <Quote quote={w.quote.quote} name={w.quote.name} />
+      <div class="quote quote--plain">
+        <h3 class="h3">{w.customers_heading}</h3>
+        <ul class="names">
+          {w.customers.map((c: string) => <li>{c}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>

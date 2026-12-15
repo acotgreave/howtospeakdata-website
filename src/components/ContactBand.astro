@@ -1,0 +1,35 @@
+---
+// The navy "get in touch" band with the enquiry form. Base.astro puts one at the foot of every page.
+import ContactForm from './ContactForm.astro';
+import { site } from '../lib/site';
+
+interface Props {
+  eyebrow?: string;
+  heading?: string;
+  text?: string;
+  preset?: string;
+  hideTypes?: boolean;
+  messageLabel?: string;
+  messagePlaceholder?: string;
+  submitLabel?: string;
+}
+const { eyebrow = 'Get in touch', heading = site.work.heading, text = site.work.text, ...form } = Astro.props;
+const { links } = site;
+---
+<section id="contact" class="work">
+  <div class="wrap work__inner">
+    <div>
+      <p class="eyebrow work__eyebrow">{eyebrow}</p>
+      <h2 class="h2 work__h2">{heading}</h2>
+      <p class="work__text">{text}</p>
+      <div class="work__alt">
+        <p>Prefer to talk? <a href={links.book} target="_blank" rel="noopener">Book a 30-minute call →</a></p>
+        <p class="work__email">
+          Or email <span>{site.site.email}</span>
+          <button type="button" class="work__copy" data-copy={site.site.email}>Copy</button>
+        </p>
+      </div>
+    </div>
+    <ContactForm {...form} />
+  </div>
+</section>

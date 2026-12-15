@@ -1,0 +1,19 @@
+---
+// Navy opening band for the inner pages. Buttons go in the default slot.
+interface Props {
+  eyebrow: string;
+  heading: string;
+  sub?: string;
+  back?: { label: string; href: string };
+}
+const { eyebrow, heading, sub, back } = Astro.props;
+---
+<section class="phero">
+  <div class="wrap phero__inner">
+    {back && <a href={back.href} class="phero__back">← {back.label}</a>}
+    <p class="hero__eyebrow">{eyebrow}</p>
+    <h1 class="phero__h1">{heading}</h1>
+    {sub && <p class="phero__sub">{sub}</p>}
+    <div class="btn-row"><slot /></div>
+  </div>
+</section>

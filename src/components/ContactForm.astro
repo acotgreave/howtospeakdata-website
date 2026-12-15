@@ -1,25 +1,38 @@
 ---
 // Enquiry form. Web3Forms emails each submission to Andy, with reply-to set to
 // the sender. Without an access key in site.yaml it runs in test mode.
-import { site } from '../lib/site';
+import { site, PREVIEW } from '../lib/site';
 
-const key = site.links.web3forms_key ?? '';
+// The preview build never sends: it has no key, so the form stays in test mode.
+const key = PREVIEW ? '' : (site.links.web3forms_key ?? '');
 const types: { label: string; event?: boolean }[] = site.links.enquiry_types ?? [{ label: 'Keynote', event: true }];
 const subject: string = site.links.enquiry_subject ?? '{type} enquiry';
+
+interface Props {
+  /** Pre-select one of the enquiry types (its label in site.yaml). */
+  preset?: string;
+  /** Hide the type chips: the form is for the preset type only. */
+  hideTypes?: boolean;
+  /** Fixed label and placeholder for the message box (otherwise they follow the chosen type). */
+  messageLabel?: string;
+  messagePlaceholder?: string;
+  submitLabel?: string;
+}
+const { preset, hideTypes = false, messageLabel, messagePlaceholder, submitLabel = 'Send enquiry' } = Astro.props;
 ---
-<form class="enquiry" action="https://api.web3forms.com/submit" method="POST" data-key={key ? 'set' : ''} novalidate>
+<form class="enquiry" action="https://api.web3forms.com/submit" method="POST" data-key={key ? 'set' : ''} data-fixed-label={messageLabel ? 'yes' : undefined} novalidate>
   <input type="hidden" name="access_key" value={key} />
   <input type="hidden" name="subject" value={subject.replace('{type}', 'General')} data-template={subject} />
   <input type="hidden" name="from_name" value="howtospeakdata.com" />
   <!-- Spam trap: people never see or tick this; bots do -->
   <input type="checkbox" name="botcheck" class="enquiry__trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
-  <fieldset class="enquiry__types">
+  <fieldset class="enquiry__types" hidden={hideTypes}>
     <legend>What can I help with? <i aria-hidden="true">*</i></legend>
     <div class="enquiry__chips">
       {types.map((t, i) => (
         <label class="enquiry__chip">
-          <input type="radio" name="enquiry_type" value={t.label} data-event={t.event ? 'yes' : undefined} required={i === 0} />
+          <input type="radio" name="enquiry_type" value={t.label} data-event={t.event ? 'yes' : undefined} required={i === 0} checked={t.label === preset} />
           <span>{t.label}</span>
         </label>
       ))}
@@ -52,13 +65,13 @@ const subject: string = site.links.enquiry_subject ?? '{type} enquiry';
       <input type="text" name="audience_size" placeholder="e.g. 300" />
     </label>
     <label class="enquiry__field enquiry__field--wide">
-      <span><span data-message-label>Tell me what you're looking for</span> <i aria-hidden="true">*</i></span>
-      <textarea name="message" rows="5" required placeholder="A few lines about what you need and when."></textarea>
+      <span><span data-message-label>{messageLabel ?? "Tell me what you're looking for"}</span> <i aria-hidden="true">*</i></span>
+      <textarea name="message" rows="5" required placeholder={messagePlaceholder ?? 'A few lines about what you need and when.'}></textarea>
     </label>
   </div>
 
   <div class="enquiry__actions">
-    <button type="submit" class="btn btn--primary btn--lg">Send enquiry</button>
+    <button type="submit" class="btn btn--primary btn--lg">{submitLabel}</button>
     <p class="enquiry__status" role="status" aria-live="polite"></p>
   </div>
   <p class="enquiry__note">Your details only come to me. They're delivered by Web3Forms and never added to a mailing list.</p>
@@ -85,10 +98,12 @@ const subject: string = site.links.enquiry_subject ?? '{type} enquiry';
         el.hidden = !isEvent;
         el.querySelectorAll('input').forEach((i) => (i.disabled = !isEvent)); // disabled fields aren't sent
       });
-      messageLabel.textContent = picked && isEvent ? 'Tell me about your event' : "Tell me what you're looking for";
-      message.placeholder = picked && isEvent
-        ? "Who's in the audience, and what would you like them to leave with?"
-        : 'A few lines about what you need and when.';
+      if (!form.dataset.fixedLabel) {
+        messageLabel.textContent = picked && isEvent ? 'Tell me about your event' : "Tell me what you're looking for";
+        message.placeholder = picked && isEvent
+          ? "Who's in the audience, and what would you like them to leave with?"
+          : 'A few lines about what you need and when.';
+      }
       subject.value = subject.dataset.template!.replace('{type}', picked?.value ?? 'General');
     };
     form.addEventListener('change', (e) => {
@@ -144,6 +159,7 @@ const subject: string = site.links.enquiry_subject ?? '{type} enquiry';
     padding: 28px; box-shadow: none;
   }
   .enquiry__trap { position: absolute; left: -9999px; }
+  .enquiry__types[hidden] { display: none; }
   .enquiry__types { border: 0; padding: 0; margin: 0 0 20px; }
   .enquiry__types legend { padding: 0; margin-bottom: 10px; font-family: var(--font-display); font-weight: 600; font-size: 13px; color: var(--ink); }
   .enquiry__types legend i { font-style: normal; color: var(--accent); }

@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Quote from '../components/Quote.astro';
+import { site } from '../lib/site';
+const p = site.partnerships;
+---
+<Base
+  title={p.title}
+  description={p.description}
+  contact={{ eyebrow: 'Start a partnership', heading: p.form_heading, text: p.form_text, preset: 'Brand partnership', hideTypes: true, messageLabel: 'Your product, and who you want to reach', messagePlaceholder: 'What it does, who it is for, and when you are launching or campaigning.', submitLabel: 'Send, and ask for the media kit' }}
+>
+  <PageHero eyebrow={p.eyebrow} heading={p.heading} sub={p.sub}>
+    <a href="#contact" class="btn btn--lg btn--primary btn--on-dark">Ask for the media kit</a>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap two-col">
+      <div>
+        <p class="eyebrow">{p.audience_heading}</p>
+        <div class="figures">
+          {p.audience.map((a: any) => (
+            <p class="figure"><strong>{a.value}</strong>{a.label}</p>
+          ))}
+        </div>
+        <p class="lede">{p.audience_note}</p>
+      </div>
+      <div>
+        <p class="eyebrow">{p.brands_heading}</p>
+        <ul class="names">
+          {p.brands.map((b: string) => <li>{b}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap">
+      <p class="eyebrow">Formats</p>
+      <h2 class="h2">{p.formats_heading}</h2>
+      <div class="three-col three-col--wide">
+        {p.formats.map((f: any) => (
+          <div class="tile">
+            <h3 class="h3">{f.title}</h3>
+            <p>{f.text}</p>
+          </div>
+        ))}
+      </div>
+      <p class="lede note">{p.formats_note}</p>
+    </div>
+  </section>
+
+  <section class="section section--testimonials">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--spaced">What partners say</p>
+      <div class="two-col two-col--tight">
+        {p.quotes.map((q: any) => <Quote quote={q.quote} name={q.name} />)}
+      </div>
+    </div>
+  </section>
+</Base>
