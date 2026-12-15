@@ -9,8 +9,10 @@ import { site, asset } from '../lib/site';
 interface Props {
   title?: string;
   description?: string;
+  /** Unlisted page: ask search engines to skip it. */
+  noindex?: boolean;
 }
-const { title = site.site.title, description = site.site.description } = Astro.props;
+const { title = site.site.title, description = site.site.description, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // Only on the built site, so local previews don't count as visits.
 const cfToken = import.meta.env.PROD ? site.site.cloudflare_analytics_token : '';
@@ -34,6 +36,7 @@ const person = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
     <meta name="theme-color" content="#14336B" />
 
