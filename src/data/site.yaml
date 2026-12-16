@@ -338,14 +338,16 @@ mentoring:
     - title: "The delivery"
       text: "Rehearsal with honest feedback, until you're ready to walk on."
   ways_heading: "Two ways to work with me"
-  # price: shown as written. Replace "From £X" with your real starting prices before this goes live.
   ways:
     - title: "One presentation"
       text: "For a single high-stakes moment. We work together from first outline to final rehearsal."
-      price: "From £X"
+      term: "Tailored to your deadline"
+      term_detail: "Typically 3–4 weeks from outline to stage"
     - title: "Ongoing"
+      badge: "Limited places"
       text: "For leaders who present numbers every month or quarter. A standing session, plus a review of your decks before they go out. Places are limited."
-      price: "From £X a month"
+      term: "3-month minimum commitment"
+      term_detail: "Capped at 4 ongoing clients at any time"
   note: "Mentoring is by application, so I can be sure I'm the right person to help."
   quote:
     quote: "His expertise in data analytics communication is world-class, and he brings it to every conversation in a way that's practical and actionable"

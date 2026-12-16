@@ -37,9 +37,17 @@ const m = site.mentoring;
       <div class="two-col two-col--tight">
         {m.ways.map((w: any) => (
           <div class="tile tile--way">
-            <h3 class="h3">{w.title}</h3>
+            <div class="tile__head">
+              <h3 class="h3">{w.title}</h3>
+              {w.badge && <span class="tile__badge">{w.badge}</span>}
+            </div>
             <p>{w.text}</p>
-            {w.price && <p class="tile__price">{w.price}</p>}
+            {w.term && (
+              <div class="tile__term">
+                <strong>{w.term}</strong>
+                {w.term_detail && <span>{w.term_detail}</span>}
+              </div>
+            )}
           </div>
         ))}
       </div>
