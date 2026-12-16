@@ -383,6 +383,11 @@
 .tile__num { display: block; margin-bottom: 12px; font-family: var(--font-display); font-weight: 700; font-size: 13px; letter-spacing: 0.1em; color: var(--accent); }
 .tile--way { display: flex; flex-direction: column; }
 .tile--way > p { margin-bottom: 20px; }
+.clogos { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; align-items: center; }
+.clogos li { display: flex; align-items: center; gap: 10px; }
+.clogos img { height: calc(var(--h, 40px) * 0.8) !important; width: auto; max-width: 100%; filter: brightness(0); opacity: 0.7; }
+.clogos__label { font-family: var(--font-display); font-weight: 700; font-size: 20px; color: #000; opacity: 0.7; letter-spacing: -0.01em; }
+@media (max-width: 760px) { .clogos img { height: calc(var(--h, 40px) * 0.65) !important; } .clogos__label { font-size: 17px; } }
 .tile__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .tile__badge { font-family: var(--font-display); font-weight: 700; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
 .tile__term { margin-top: auto; position: relative; top: 0; padding-top: 16px; border-top: 3px solid var(--accent); display: flex; flex-direction: column; gap: 4px; }

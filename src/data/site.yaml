@@ -401,7 +401,22 @@ workshops:
     quote: "Andy was the most interactive, fun and interesting presenter. Data can bore people to tears, but he was so engaging."
     name: "Course attendee, Multiverse"
   customers_heading: "Training customers"
-  customers: ["Multiverse", "FourthRev", "DataCamp", "Data Decoded"]
+  # Logos in src/assets/logos. height is the logo's height in px on desktop; it scales down on phones.
+  # DataCamp uses the Simple Icons mark with the name set beside it; swap in their full logo if you get one.
+  customers:
+    - file: multiverse.png
+      alt: "Multiverse"
+      height: 30
+    - file: fourthrev.png
+      alt: "FourthRev"
+      height: 44
+    - file: datacamp.svg
+      alt: "DataCamp"
+      label: "DataCamp"
+      height: 32
+    - file: data-decoded.png
+      alt: "Data Decoded"
+      height: 44
   form_heading: "Book a workshop for your team."
   form_text: "Tell me who's in the team and what you'd like them to do differently afterwards."
 
