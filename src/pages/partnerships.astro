@@ -11,7 +11,7 @@ const logos = import.meta.glob<{ default: ImageMetadata }>('../assets/logos/*', 
 <Base
   title={p.title}
   description={p.description}
-  contact={{ eyebrow: 'Start a partnership', heading: p.form_heading, text: p.form_text, preset: 'Brand partnership', hideTypes: true, messageLabel: 'Your product, and who you want to reach', messagePlaceholder: 'What it does, who it is for, and when you are launching or campaigning.', submitLabel: 'Send, and ask for the media kit' }}
+  contact={{ eyebrow: 'Start a partnership', heading: p.form_heading, text: p.form_text, preset: 'Brand partnership', messageLabel: 'Your product, and who you want to reach', messagePlaceholder: 'What it does, who it is for, and when you are launching or campaigning.', submitLabel: 'Send, and ask for the media kit' }}
 >
   <PageHero eyebrow={p.eyebrow} heading={p.heading} sub={p.sub} photo={p.photo}>
     <a href="#contact" class="btn btn--lg btn--primary btn--on-dark">Ask for the media kit</a>

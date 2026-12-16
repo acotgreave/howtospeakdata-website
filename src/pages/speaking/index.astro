@@ -63,6 +63,17 @@ const oneSheet = href(site.links.one_sheet);
     </div>
   </section>
 
+  <section id="facts" class="section section--alt">
+    <div class="wrap">
+      <h2 class="h2">{s.facts_heading}</h2>
+      <dl class="facts facts--organisers">
+        {s.facts.map((f: any) => (
+          <div class="fact"><dt>{f.label}</dt><dd set:html={f.text} /></div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
   <section class="section section--testimonials">
     <div class="wrap">
       <p class="eyebrow eyebrow--spaced">What organisers say</p>

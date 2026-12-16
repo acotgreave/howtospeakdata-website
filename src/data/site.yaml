@@ -28,14 +28,11 @@ links:
   web3forms_key: "44d7fae8-ae2d-4ace-8103-b86136588286"
   # Email subject; {type} becomes the option they picked, e.g. "Mentoring enquiry from howtospeakdata.com"
   enquiry_subject: "{type} enquiry from howtospeakdata.com"
-  # The "What can I help with?" choices. event: true also asks for dates, location and audience size.
+  # The optional "What can I help with?" dropdown. Each page pre-selects its own option; the homepage leaves it blank.
   enquiry_types:
     - label: "Keynote"
-      event: true
     - label: "Event emcee"
-      event: true
     - label: "Workshop or training"
-      event: true
     - label: "Presentation mentoring"
     - label: "Brand partnership"
     - label: "Something else"
@@ -96,6 +93,23 @@ speaking:
     photo: ironviz-europe-emcee.jpg
     photo_alt: "Andy Cotgreave hosting Iron Viz Europe, presenting the trophy on stage"
     link: { label: "Watch Iron Viz →", url: https://youtu.be/X82_Ehg7xqI }
+  # "Quick facts for organisers": plain facts that bureaus, organisers and AI assistants look for. Keep them accurate.
+  facts_heading: "Quick facts for organisers"
+  facts:
+    - label: "Based in"
+      text: "The UK. I speak in person, in the UK and internationally, or online."
+    - label: "Topics"
+      text: "AI and analytics, data communication and storytelling, data visualisation and dashboards."
+    - label: "Formats"
+      text: "Keynotes tailored to your theme, event emcee and host, and workshops for teams."
+    - label: "Recent stages"
+      text: "Data Innovation Summit, Big Data LDN, Compass AI &amp; Tech Summit, Data Decoded, Tableau Conference and Hex Prompt."
+    - label: "Biggest room"
+      text: "Iron Viz, hosted live in front of 8,000 people."
+    - label: "Background"
+      text: "15 years at Tableau. Co-author of <em>The Big Book of Dashboards</em> and <em>Dashboards That Deliver</em>."
+    - label: "To book"
+      text: "Use the <a href=\"#contact\">form below</a>, or <a href=\"https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1p0qUydPTMO3RcjmcLY5Vw37-KiAuzNtrpuIF1clypBsru3p6l2uKK_EcFu4OqUElF9TsqWOcq\" target=\"_blank\" rel=\"noopener\">book a 30-minute call</a>. The speaker one-sheet is at the top of this page."
   form_heading: "Got a date in mind?"
   form_text: "Tell me about your event and I'll come back to you by email. If you'd like to talk it through first, book a call."
 
