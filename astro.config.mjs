@@ -7,4 +7,6 @@ export default defineConfig({
   site: process.env.SITE || 'https://howtospeakdata.com',
   base: process.env.BASE_PATH || '/',
   trailingSlash: 'ignore',
+  // PUBLIC_PREVIEW=1 builds flat .html files for the private preview (see README).
+  build: { format: process.env.PUBLIC_PREVIEW === '1' ? 'file' : 'directory' },
 });

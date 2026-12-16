@@ -1,30 +1,39 @@
 ---
 import '../styles/global.css';
+import '../styles/site.css';
 import { getImage } from 'astro:assets';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import ContactBand from '../components/ContactBand.astro';
 import hero from '../assets/photos/keynote-leadership.jpg';
 import { site, asset } from '../lib/site';
 
 interface Props {
   title?: string;
   description?: string;
+  /** Extra schema.org objects for this page (the Person block is always included). */
+  jsonLd?: Record<string, unknown>[];
+  /** Props for the enquiry band at the foot of the page; false leaves it out. */
+  contact?: false | Record<string, unknown>;
   /** Unlisted page: ask search engines to skip it. */
   noindex?: boolean;
 }
-const { title = site.site.title, description = site.site.description, noindex = false } = Astro.props;
+const { title = site.site.title, description = site.site.description, jsonLd = [], contact = {}, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // Only on the built site, so local previews don't count as visits.
-const cfToken = import.meta.env.PROD ? site.site.cloudflare_analytics_token : '';
-const ogImage =await getImage({ src: hero, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const preview = import.meta.env.PUBLIC_PREVIEW === '1';
+const cfToken = import.meta.env.PROD && !preview ? site.site.cloudflare_analytics_token : '';
+const ogImage = await getImage({ src: hero, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
 
 const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Andy Cotgreave',
   jobTitle: 'Keynote speaker, author and independent data advisor',
+  description: site.site.description,
   url: Astro.site?.href,
   email: `mailto:${site.site.email}`,
+  knowsAbout: ['Data communication', 'Data visualisation', 'AI in analytics', 'Dashboard design', 'Data storytelling'],
   sameAs: [site.links.linkedin, site.links.youtube, site.links.newsletter],
 };
 ---
@@ -34,30 +43,35 @@ const person = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    {preview && <meta name="claude:search" content="Preview of the redesigned How To Speak Data website for Andy Cotgreave, keynote speaker on AI and data. A marketing site with a homepage that asks what your challenge is, and pages for speaking, partnerships, mentoring, workshops and learning." />}
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex" />}
+    {preview || noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
     <meta name="theme-color" content="#14336B" />
 
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="How To Speak Data" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL(ogImage.src, Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <script type="application/ld+json" set:html={JSON.stringify(person)} />
+    {[person, ...jsonLd].map((block) => <script type="application/ld+json" set:html={JSON.stringify(block)} />)}
     {cfToken && (
       <script defer is:inline src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cfToken })}></script>
     )}
   </head>
   <body>
     <a href="#main" class="skip-link">Skip to content</a>
-    <Header />
+    <Header hasContact={contact !== false} />
     <main id="main">
       <slot />
+      {contact !== false && <ContactBand {...contact} />}
     </main>
     <Footer />
+    <script>
+      import '../scripts/site.ts';
+    </script>
   </body>
 </html>

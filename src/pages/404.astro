@@ -1,16 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, asset } from '../lib/site';
+import { site, page } from '../lib/site';
 ---
-<Base title="Page not found · Andy Cotgreave" description="This page doesn't exist.">
+<Base contact={false} title="Page not found · Andy Cotgreave" description="This page doesn't exist.">
   <section class="notfound">
     <div class="wrap">
       <p class="eyebrow">404</p>
       <h1 class="h2">That page has gone off-script.</h1>
       <p class="lede">The link may be old, or the page may have moved. Here's where most people are heading:</p>
       <div class="btn-row">
-        <a href={asset('')} class="btn btn--primary">Go to the homepage</a>
-        <a href={asset('#speaking')} class="btn btn--outline">Keynote topics</a>
+        <a href={page('')} class="btn btn--primary">Go to the homepage</a>
+        <a href={page('speaking')} class="btn btn--outline">Keynotes</a>
         <a href={site.links.newsletter} target="_blank" rel="noopener" class="btn btn--outline">Read the newsletter</a>
       </div>
     </div>

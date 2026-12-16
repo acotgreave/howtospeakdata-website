@@ -17,6 +17,17 @@ export const feeds = feedsJson as Record<string, FeedItem[]>;
 /** Resolve a path inside /public against the site's base path. */
 export const asset = (path: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/' + path.replace(/^\//, '');
 
+/**
+ * Link to a page of this site: page('speaking'), page('speaking/human-insight'), page('', '#contact').
+ * The preview build (PUBLIC_PREVIEW=1) writes flat .html files, so links point at those.
+ */
+export const PREVIEW = import.meta.env.PUBLIC_PREVIEW === '1';
+export const page = (path = '', hash = '') => {
+  const clean = path.replace(/^\/|\/$/g, '');
+  if (PREVIEW) return asset((clean || 'index') + '.html') + hash;
+  return asset(clean ? clean + '/' : '') + hash;
+};
+
 /** "" means "not ready yet": hide the button. Relative paths get the base path. */
 export const href = (url: string) => (!url ? '' : /^(https?:|mailto:|#)/.test(url) ? url : asset(url));
 

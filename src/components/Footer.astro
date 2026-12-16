@@ -1,6 +1,6 @@
 ---
 import logo from '../assets/logo-mark-reversed.svg';
-import { site, asset } from '../lib/site';
+import { site, page } from '../lib/site';
 
 const year = new Date().getFullYear(); // rebuilt daily, so this rolls over on its own
 ---
@@ -8,11 +8,17 @@ const year = new Date().getFullYear(); // rebuilt daily, so this rolls over on i
   <div class="wrap footer__inner">
     <img src={logo.src} alt="" width="31" height="34" />
     <span class="footer__name">How To Speak Data</span>
-    <nav class="footer__nav" aria-label="Social">
+    <nav class="footer__nav" aria-label="Pages">
+      <a href={page('speaking')}>Speaking</a>
+      <a href={page('partnerships')}>Partnerships</a>
+      <a href={page('mentoring')}>Mentoring</a>
+      <a href={page('workshops')}>Workshops</a>
+      <a href={page('learn')}>Learn</a>
+    </nav>
+    <nav class="footer__nav footer__nav--social" aria-label="Social">
       <a href={site.links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
       <a href={site.links.youtube} target="_blank" rel="noopener">YouTube</a>
       <a href={site.links.newsletter} target="_blank" rel="noopener">Substack</a>
-      <a href={asset('#contact')}>Contact</a>
     </nav>
     <p class="footer__legal">© {year} Andy Cotgreave. All rights reserved.</p>
   </div>
@@ -24,6 +30,7 @@ const year = new Date().getFullYear(); // rebuilt daily, so this rolls over on i
   .footer img { height: 34px; width: auto; display: block; }
   .footer__name { font-family: var(--font-display); font-weight: 600; font-size: 14px; color: var(--white); }
   .footer__nav { margin-left: auto; display: flex; gap: 24px; flex-wrap: wrap; }
+  .footer__nav--social { margin-left: 0; padding-left: 24px; border-left: 1px solid rgba(255, 255, 255, 0.15); }
   .footer__nav a { font-size: 15px; color: var(--link-on-dark); }
   .footer__nav a:hover { color: var(--white); }
   .footer__legal {

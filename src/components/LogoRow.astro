@@ -1,0 +1,28 @@
+---
+// "Spoken at" logos from site.yaml, shown flat. Sizes scale down on phones (see .logos in site.css).
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { site, pick } from '../lib/site';
+type Img = { default: ImageMetadata };
+const logos = import.meta.glob<Img>('../assets/logos/*', { eager: true });
+interface Props { label?: string }
+const { label = 'Spoken at' } = Astro.props;
+---
+<div class="logos">
+  <span class="logos__label">{label}</span>
+  <div class="logos__row">
+    {site.spoken_at.map((l: any) => {
+      const img = pick(logos, l.file).default;
+      return (
+        <Image
+          src={img}
+          alt={l.alt}
+          height={l.height}
+          width={Math.round((img.width / img.height) * l.height)}
+          densities={[1, 2]}
+          style={`--h: ${l.height}px`}
+        />
+      );
+    })}
+  </div>
+</div>

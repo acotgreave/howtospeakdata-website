@@ -1,0 +1,54 @@
+---
+// The three "latest content" cards, filled from src/data/feeds.json.
+import { site, feeds, formatDate, formatDateTime, youtube } from '../lib/site';
+---
+<div class="three-col three-col--wide">
+  {site.content.streams.map((s: any) => {
+    const items = feeds[s.key] ?? [];
+    const soon = items.filter((i) => i.status);
+    const aired = items.filter((i) => !i.status);
+    // Video streams lead with the latest episode as a playable thumbnail
+    const featured = aired[0]?.thumb ? aired[0] : undefined;
+    const list = featured ? aired.slice(1, 5) : aired.slice(0, 5);
+    return (
+      <div class="card">
+        <div class="card__head">
+          <h3>{s.title}</h3>
+          <p>{s.blurb} <a href={s.link.url} target="_blank" rel="noopener" class="card__link">{s.link.label}</a></p>
+        </div>
+        <div class="card__body">
+        {soon.map((item) => (
+          <a href={item.url} target="_blank" rel="noopener" class:list={['soon', { 'is-live': item.status === 'live' }]} data-start={item.date}>
+            <span class="soon__label">{item.status === 'live' ? 'Live now' : 'Coming up'}</span>
+            <span class="soon__title">{item.title}</span>
+            <time class="soon__when" datetime={item.date}>{formatDateTime(item.date)}</time>
+          </a>
+        ))}
+        {featured && (
+          <div class="feature">
+            <a href={featured.url} target="_blank" rel="noopener" class="video feature__media" data-youtube={youtube(featured.url).id || undefined} data-title={featured.title}>
+              {youtube(featured.url).id && (
+                <span class="video__play" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+                </span>
+              )}
+              <img src={featured.thumb} alt="" loading="lazy" width="1280" height="720" />
+            </a>
+            <span class="feature__label">{youtube(featured.url).id ? 'Latest episode' : 'Latest post'}</span>
+            <a href={featured.url} target="_blank" rel="noopener" class="feature__title">{featured.title}</a>
+            <time datetime={featured.date}>{formatDate(featured.date)}</time>
+          </div>
+        )}
+        <ul class="card__list">
+          {list.map((item) => (
+            <li>
+              <a href={item.url} target="_blank" rel="noopener">{item.title}</a>
+              <time datetime={item.date}>{formatDate(item.date)}</time>
+            </li>
+          ))}
+        </ul>
+        </div>
+      </div>
+    );
+  })}
+</div>

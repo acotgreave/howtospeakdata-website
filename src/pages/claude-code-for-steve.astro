@@ -45,10 +45,11 @@ const commands = [
 ---
 <Base
   noindex
+  contact={false}
   title="Claude Code, for Steve · How To Speak Data"
   description="A friendly first guide to Claude Code: set it up, build something in your first session, and stay in control."
 >
-  <section class="hero">
+  <section class="guide-hero">
     <div class="wrap narrow">
       <p class="eyebrow">A guide for one</p>
       <h1>Steve, meet <span>Claude Code</span></h1>
@@ -238,7 +239,7 @@ const commands = [
 <style>
   [hidden] { display: none !important; }
   .narrow { max-width: 860px; }
-  .hero { padding: 88px 0 72px; }
+  .guide-hero { padding: 88px 0 72px; }
   h1 {
     font-weight: 800; font-size: clamp(2.3rem, 6vw, 4rem); line-height: 1.05;
     letter-spacing: -0.02em; margin-bottom: 26px;
@@ -317,7 +318,7 @@ const commands = [
   td { color: var(--body); }
 
   @media (max-width: 760px) {
-    .hero { padding: 52px 0 48px; }
+    .guide-hero { padding: 52px 0 48px; }
     .band { padding: 52px 0; }
     .routes, .builder { grid-template-columns: minmax(0, 1fr); }
     .term { padding: 20px; }

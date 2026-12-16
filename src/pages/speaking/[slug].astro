@@ -1,0 +1,89 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { site, pick, page, youtube, href } from '../../lib/site';
+
+export function getStaticPaths() {
+  return site.talks.map((talk: any) => ({ params: { slug: talk.slug }, props: { talk } }));
+}
+type Img = { default: ImageMetadata };
+const photos = import.meta.glob<Img>('../../assets/photos/*', { eager: true });
+const { talk } = Astro.props as { talk: any };
+const yt = talk.video ? youtube(talk.video) : undefined;
+const others = site.talks.filter((t: any) => t.slug !== talk.slug);
+const oneSheet = href(site.links.one_sheet);
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: talk.title,
+  description: talk.description,
+  author: { '@type': 'Person', name: 'Andy Cotgreave' },
+  genre: 'Keynote talk',
+}];
+---
+<Base
+  title={`${talk.title} | Keynote by Andy Cotgreave`}
+  description={talk.description}
+  jsonLd={jsonLd}
+  contact={{ eyebrow: 'Book this keynote', heading: 'Want this talk at your event?', text: site.speaking.form_text, preset: 'Keynote' }}
+>
+  <PageHero eyebrow="Keynote" heading={talk.title} sub={talk.hook} back={{ label: 'All keynotes', href: page('speaking') }}>
+    <a href="#contact" class="btn btn--lg btn--primary btn--on-dark">Check availability</a>
+    {oneSheet && <a href={oneSheet} class="btn btn--lg btn--ghost" download>Download the one-sheet</a>}
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap two-col">
+      <div>
+        <p class="eyebrow">The outcome</p>
+        <h2 class="h2 outcome">Your audience leaves {talk.outcome}</h2>
+        {talk.paragraphs.map((p: string) => <p class="lede">{p}</p>)}
+        <p class="bestfor"><strong>Best for</strong> {talk.best_for}</p>
+        {talk.campaign?.url && (
+          <p class="campaign">{talk.campaign.text} <a href={talk.campaign.url} target="_blank" rel="noopener">{talk.campaign.label}</a></p>
+        )}
+      </div>
+      <div>
+        {yt && (
+          <a href={talk.video} target="_blank" rel="noopener" class="video talk-video" data-youtube={yt.id} data-start={yt.start} data-title={talk.title}>
+            <span class="video__play" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+            </span>
+            {talk.image
+              ? <Image src={pick(photos, talk.image).default} alt={`Andy Cotgreave delivering ${talk.title}`} widths={[600, 900, 1100]} sizes="(max-width: 760px) 92vw, 520px" />
+              : <img src={`https://i.ytimg.com/vi/${yt.id}/maxresdefault.jpg`} alt="" loading="lazy" />}
+            <span class="video__caption">
+              <span class="video__title">Watch the talk</span>
+              <span class="video__sub">{talk.video_caption}</span>
+            </span>
+          </a>
+        )}
+        <div class="takeaways">
+          <h3 class="h3">What they take away</h3>
+          <ul class="ticks">
+            {talk.takeaways.map((t: string) => <li>{t}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap">
+      <p class="eyebrow">More keynotes</p>
+      <div class="two-col two-col--tight">
+        {others.map((t: any) => (
+          <a href={page('speaking/' + t.slug)} class="talk">
+            <span class="talk__body">
+              <span class="talk__title">{t.title}</span>
+              <span class="talk__out"><strong>Your audience leaves</strong> {t.outcome}</span>
+              <span class="talk__link">See the talk →</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

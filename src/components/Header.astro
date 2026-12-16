@@ -1,14 +1,19 @@
 ---
 import logo from '../assets/logo-mark.svg';
-import { site, asset } from '../lib/site';
+import { page } from '../lib/site';
 
-const home = asset('');
+const home = page('');
 const nav = [
-  { label: 'Speaking', href: home + '#speaking' },
-  { label: 'Content', href: home + '#content' },
-  { label: 'Books', href: home + '#books' },
-  { label: 'About', href: home + '#about' },
+  { label: 'Speaking', href: page('speaking'), match: 'speaking' },
+  { label: 'Partnerships', href: page('partnerships'), match: 'partnerships' },
+  { label: 'Mentoring', href: page('mentoring'), match: 'mentoring' },
+  { label: 'Workshops', href: page('workshops'), match: 'workshops' },
+  { label: 'Learn', href: page('learn'), match: 'learn' },
 ];
+const here = Astro.url.pathname;
+interface Props { hasContact?: boolean }
+const { hasContact = true } = Astro.props;
+const contactHref = hasContact ? '#contact' : page('', '#contact');
 ---
 <header class="header">
   <div class="wrap header__inner">
@@ -21,8 +26,8 @@ const nav = [
       <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     </button>
     <nav id="site-nav" class="nav" aria-label="Main">
-      {nav.map((n) => <a href={n.href} class="nav__link">{n.label}</a>)}
-      <a href={home + '#contact'} class="btn btn--primary btn--sm">Get in touch</a>
+      {nav.map((n) => <a href={n.href} class="nav__link" aria-current={here.includes('/' + n.match) ? 'page' : undefined}>{n.label}</a>)}
+      <a href={contactHref} class="btn btn--primary btn--sm">Get in touch</a>
     </nav>
   </div>
 </header>
@@ -54,9 +59,10 @@ const nav = [
     font-family: var(--font-display); font-weight: 800; font-size: 15px;
     letter-spacing: -0.01em; color: var(--navy); line-height: 1.1;
   }
-  .nav { margin-left: auto; display: flex; align-items: center; gap: 28px; }
+  .nav { margin-left: auto; display: flex; align-items: center; gap: 24px; }
   .nav__link { font-family: var(--font-display); font-weight: 500; font-size: 15px; color: var(--body); }
   .nav__link:hover { color: var(--navy); text-decoration: none; }
+  .nav__link[aria-current] { color: var(--navy); font-weight: 600; }
 
   .menu-toggle {
     display: none; margin-left: auto; background: none; border: 1px solid var(--hairline);
@@ -64,7 +70,7 @@ const nav = [
   }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-  @media (max-width: 760px) {
+  @media (max-width: 900px) {
     .menu-toggle { display: block; }
     .nav {
       display: none; position: absolute; left: 0; right: 0; top: 100%;
