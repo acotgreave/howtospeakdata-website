@@ -452,3 +452,9 @@
   .phero__photo { grid-column: 1; grid-row: 1; margin-bottom: 28px; }
 }
 .quote__photo { display: block; width: 100%; height: 220px; object-fit: cover; object-position: 50% 35%; border-radius: var(--radius); margin-bottom: 20px; }
+
+/* Speaking: quick facts for organisers */
+.facts--organisers { margin: 28px 0 0; row-gap: 28px; }
+.facts--organisers dt { margin-bottom: 4px; font-family: var(--font-display); font-weight: 600; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--body); }
+.facts--organisers dd { margin: 0; color: var(--ink); }
+.facts--organisers a { text-decoration: underline; text-underline-offset: 3px; }
