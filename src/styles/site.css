@@ -423,3 +423,16 @@
 
 .two-col--tight { align-items: stretch; }
 .note { margin-top: 28px !important; margin-bottom: 0 !important; }
+
+/* Homepage hero: headline runs across the top on desktop, then text and photo side by side at matching heights. */
+@media (min-width: 761px) {
+  .hero--single .hero__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); column-gap: 56px; row-gap: 0; align-items: start; }
+  .hero--single .hero__text { display: contents; }
+  .hero--single .hero__eyebrow { grid-column: 1 / -1; grid-row: 1; }
+  .hero--single .hero__h1 { grid-column: 1 / -1; grid-row: 2; max-width: none; margin-bottom: 36px; }
+  .hero--single .hero__sub { grid-column: 1; grid-row: 3; max-width: none; margin-bottom: 32px; }
+  .hero--single .btn-row { grid-column: 1; grid-row: 4; }
+  .hero--single .hero__collage { grid-column: 2; grid-row: 3 / 5; align-self: stretch; height: auto; }
+  .hero--single .hero__collage--1 .hero__tile { aspect-ratio: auto; height: 100%; }
+  .hero--single .hero__tile img { object-position: 60% 40% !important; }
+}
