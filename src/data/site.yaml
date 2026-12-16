@@ -313,7 +313,15 @@ partnerships:
       text: "For your customers, your community or your launch event. Your audience, my talk."
   formats_note: "Every package is tailored. Rates on request."
   brands_heading: "Brands I've worked with"
-  brands: ["Hex", "ThoughtSpot", "Ridge", "Veezoo", "Tonic", "Golden", "Infotopics"]
+  # Logos in src/assets/logos (from the media kit). height is in px on desktop; it scales down on phones.
+  brands:
+    - { file: hex.png, alt: "Hex", height: 30 }
+    - { file: thoughtspot.png, alt: "ThoughtSpot", height: 24 }
+    - { file: ridge.png, alt: "Ridge AI", height: 44 }
+    - { file: veezoo.png, alt: "Veezoo", height: 24 }
+    - { file: tonic.png, alt: "Tonic", height: 22 }
+    - { file: golden.png, alt: "Golden Analytics", height: 36 }
+    - { file: infotopics.png, alt: "Trulyp by Infotopics", height: 38 }
   quotes:
     - quote: "Our livestream with Andy drove traffic to our site and led to good quality leads. Thank you Andy!"
       name: "Ellie Fields, co-founder, Ridge AI"
