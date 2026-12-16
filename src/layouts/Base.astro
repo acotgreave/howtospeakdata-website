@@ -15,8 +15,10 @@ interface Props {
   jsonLd?: Record<string, unknown>[];
   /** Props for the enquiry band at the foot of the page; false leaves it out. */
   contact?: false | Record<string, unknown>;
+  /** Unlisted page: ask search engines to skip it. */
+  noindex?: boolean;
 }
-const { title = site.site.title, description = site.site.description, jsonLd = [], contact = {} } = Astro.props;
+const { title = site.site.title, description = site.site.description, jsonLd = [], contact = {}, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // Only on the built site, so local previews don't count as visits.
 const preview = import.meta.env.PUBLIC_PREVIEW === '1';
@@ -43,7 +45,7 @@ const person = {
     <title>{title}</title>
     {preview && <meta name="claude:search" content="Preview of the redesigned How To Speak Data website for Andy Cotgreave, keynote speaker on AI and data. A marketing site with a homepage that asks what your challenge is, and pages for speaking, partnerships, mentoring, workshops and learning." />}
     <meta name="description" content={description} />
-    {preview ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {preview || noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
     <meta name="theme-color" content="#14336B" />
 

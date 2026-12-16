@@ -1,0 +1,331 @@
+---
+import Base from '../layouts/Base.astro';
+
+const docs = 'https://code.claude.com/docs/en/';
+
+const firstSession = [
+  { say: 'What\'s in this folder? Explain it to me in plain English.', why: 'Only reads, changes nothing. You get to see how it looks around.' },
+  { say: 'Make a one-page website that shows what\'s in here, then open it so I can see it.', why: 'It writes a file and you have something to look at.' },
+  { say: 'The heading is too big and I hate the colour. Try something calmer.', why: 'This is the real rhythm: look, react, repeat.' },
+  { say: 'Set up git in this folder and commit what we have.', why: 'A save point you can always come back to.' },
+];
+
+const parts = [
+  { id: 'source', label: 'Point at the source', text: 'The data is in rides.csv, one row per ride.', why: 'Claude can open files. Naming one beats describing it.' },
+  { id: 'outcome', label: 'Say who it\'s for', text: 'It\'s for my cycling club, who will read it on their phones.', why: 'The audience settles dozens of small choices you would otherwise have to make.' },
+  { id: 'limit', label: 'Set a limit', text: 'Don\'t change rides.csv, and keep everything in one HTML file.', why: 'Say what must not happen. Claude can\'t guess it.' },
+  { id: 'check', label: 'Give it a check', text: 'When you\'re done, add up the total distance a second way and show me that both numbers match.', why: 'The most useful of the four. With a pass or fail to aim at, Claude can catch its own mistakes.' },
+];
+
+const modes = [
+  { name: 'Plan', does: 'Reads and thinks, then proposes a plan. No edits until you agree.', use: 'Anything big, or when you aren\'t sure what you want yet.' },
+  { name: 'Manual', does: 'Asks before most edits and commands.', use: 'Your first few sessions, and any files you\'d be sad to lose.' },
+  { name: 'Accept edits', does: 'Edits files freely, still asks before most commands.', use: 'When you\'re watching the result change as you go.' },
+  { name: 'Auto', does: 'Gets on with it, while a second model checks its actions for risk.', use: 'Longer jobs, once you trust the setup.' },
+];
+
+const trouble = [
+  { when: 'It\'s heading the wrong way', then: 'Press <kbd>Esc</kbd> in the terminal, or the stop button in the app. Then say what you meant. You don\'t have to wait for it to finish.' },
+  { when: 'It broke something that worked', then: 'In the terminal, type <code>/rewind</code> and pick the prompt to go back to. It covers Claude\'s own file edits, but not everything a command might have done, so commit to git as well.' },
+  { when: 'You\'ve corrected it twice and it still isn\'t right', then: 'Stop correcting. Type <code>/clear</code> and write a better first prompt using what you\'ve learned.' },
+  { when: 'It says it\'s finished', then: 'Ask for evidence: the test output, the screenshot, the number. "Done" means it thinks it\'s done.' },
+  { when: 'You don\'t understand what it did', then: 'Ask. "Explain that change as if I\'ve never coded" is a perfectly good prompt.' },
+];
+
+const commands = [
+  ['claude', 'Start, from inside your project folder'],
+  ['claude -c', 'Carry on with your last conversation'],
+  ['/init', 'Write a CLAUDE.md: notes Claude reads at the start of every session'],
+  ['/plan', 'Plan first, build second'],
+  ['/clear', 'Fresh start. Use it between unrelated jobs'],
+  ['/rewind', 'Go back to an earlier point'],
+  ['/usage', 'See how much of your plan you\'ve used'],
+  ['/help', 'Everything else'],
+];
+---
+<Base
+  noindex
+  contact={false}
+  title="Claude Code, for Steve · How To Speak Data"
+  description="A friendly first guide to Claude Code: set it up, build something in your first session, and stay in control."
+>
+  <section class="guide-hero">
+    <div class="wrap narrow">
+      <p class="eyebrow">A guide for one</p>
+      <h1>Steve, meet <span>Claude Code</span></h1>
+      <p class="lede">
+        You describe what you want in plain English. Claude Code opens your files, writes the code, runs it and
+        fixes what breaks. You don't need to be a programmer. You do need to know what you want, and to look hard
+        at what comes back.
+      </p>
+      <p class="lede">This page was made that way. Here is the whole prompt:</p>
+      <figure class="term">
+        <p class="term__line"><span aria-hidden="true">&gt;</span> vibe code me a guide to claude code for my friend steve. preview it here, then push to git</p>
+        <figcaption>
+          From that, Claude read this website's code, matched its style, checked the facts against the official docs,
+          wrote the page, tested it in a browser and published it.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="setup" class="band band--alt">
+    <div class="wrap narrow">
+      <h2 class="h2">Set it up</h2>
+      <p class="lede">
+        You need a <a href="https://claude.com/pricing">paid Claude plan</a>; Pro is enough to start. Then pick one of two ways in.
+      </p>
+      <div class="routes">
+        <div class="card">
+          <h3>The desktop app</h3>
+          <p class="tag">Start here if terminals make you nervous</p>
+          <ol>
+            <li><a href={docs + 'desktop-quickstart'}>Download the Claude app</a> and sign in.</li>
+            <li>Click the <strong>Code</strong> tab.</li>
+            <li>Choose a folder and type what you want.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>The terminal</h3>
+          <p class="tag">Same Claude, in a text window</p>
+          <div class="seg" role="group" aria-label="Your computer">
+            <button type="button" data-os="win" aria-pressed="true">Windows</button>
+            <button type="button" data-os="mac" aria-pressed="false">Mac or Linux</button>
+          </div>
+          <p class="small">1. Paste this into <span data-os-text="win">PowerShell</span><span data-os-text="mac" hidden>Terminal</span>:</p>
+          <div class="copy" data-os-text="win"><code>irm https://claude.ai/install.ps1 | iex</code><button type="button" data-copy>Copy</button></div>
+          <div class="copy" data-os-text="mac" hidden><code>curl -fsSL https://claude.ai/install.sh | bash</code><button type="button" data-copy>Copy</button></div>
+          <p class="small">2. Open a new window, go to your project folder and start it:</p>
+          <div class="copy"><code>claude</code><button type="button" data-copy>Copy</button></div>
+          <p class="small">Never used one? Read the <a href={docs + 'terminal-guide'}>terminal guide</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="first" class="band">
+    <div class="wrap narrow">
+      <h2 class="h2">Your first session</h2>
+      <p class="lede">
+        Make a new folder and put a <em>copy</em> of something you care about in it: a spreadsheet, some notes, a
+        pile of photos. Open Claude Code there and say these, one at a time.
+      </p>
+      <ol class="steps">
+        {firstSession.map((s) => (
+          <li>
+            <div class="copy copy--light"><code>{s.say}</code><button type="button" data-copy>Copy</button></div>
+            <p>{s.why}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section id="ask" class="band band--alt">
+    <div class="wrap narrow">
+      <h2 class="h2">Ask for it properly</h2>
+      <p class="lede">
+        A short prompt works, but Claude fills every gap with a guess. Add the four things below and watch a vague
+        request turn into a useful one.
+      </p>
+      <div class="builder">
+        <div class="builder__opts">
+          {parts.map((p) => (
+            <label>
+              <input type="checkbox" data-part={p.id} autocomplete="off" />
+              <span><strong>{p.label}</strong><small>{p.why}</small></span>
+            </label>
+          ))}
+        </div>
+        <div class="term builder__out">
+          <p class="term__line" id="prompt"><span aria-hidden="true">&gt;</span> Make a web page about my bike rides.{parts.map((p) => <span class="part" data-for={p.id} hidden>{' ' + p.text}</span>)}</p>
+          <p class="builder__note" id="note" aria-live="polite">Claude has to guess: which rides, for whom, and what "finished" means.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="control" class="band">
+    <div class="wrap narrow">
+      <h2 class="h2">You decide how much rope it gets</h2>
+      <p class="lede">
+        Claude Code works on real files on your real computer. The permission mode sets what it can do without
+        asking. Press <kbd>Shift</kbd> + <kbd>Tab</kbd> to switch in the terminal, or use the selector under the
+        prompt box in the app. Check which one you're in before you start: the terminal now usually begins in Auto.
+      </p>
+      <dl class="modes">
+        {modes.map((m) => (
+          <div><dt>{m.name}</dt><dd>{m.does}<span>{m.use}</span></dd></div>
+        ))}
+      </dl>
+      <p class="lede rule">
+        Three habits cover most of the risk: work on copies, commit to git often, and keep passwords and private
+        data out of the folder.
+      </p>
+    </div>
+  </section>
+
+  <section id="trouble" class="band band--alt">
+    <div class="wrap narrow">
+      <h2 class="h2">When it goes wrong</h2>
+      <p class="lede">It will. Claude can be confidently mistaken, so knowing how to recover matters more than a perfect prompt.</p>
+      <dl class="trouble">
+        {trouble.map((t) => (<div><dt>{t.when}</dt><dd set:html={t.then} /></div>))}
+      </dl>
+    </div>
+  </section>
+
+  <section id="commands" class="band">
+    <div class="wrap narrow">
+      <h2 class="h2">The only commands you need this week</h2>
+      <table>
+        <tbody>
+          {commands.map(([c, d]) => (<tr><th scope="row"><code>{c}</code></th><td>{d}</td></tr>))}
+        </tbody>
+      </table>
+      <p class="lede more">
+        When you want more, try the free <a href="https://academy.claude.com/courses/claude-code-101">Claude Code 101 course</a> or the official <a href={docs + 'best-practices'}>best practices</a>. Or ask Claude Code itself: it can
+        explain its own features.
+      </p>
+      <p class="small">Commands and behaviour checked against the official docs in December 2026. It changes quickly.</p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Copy buttons
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      const code = b.parentElement!.querySelector('code')!;
+      try {
+        await navigator.clipboard.writeText(code.textContent!.trim());
+        b.textContent = 'Copied';
+      } catch {
+        // Clipboard blocked: select the text so it can be copied by hand.
+        getSelection()!.selectAllChildren(code);
+        b.textContent = 'Selected';
+      }
+      setTimeout(() => (b.textContent = 'Copy'), 1600);
+    }),
+  );
+
+  // Windows / Mac switch
+  const osButtons = document.querySelectorAll<HTMLButtonElement>('button[data-os]');
+  const setOs = (os: string) => {
+    osButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.os === os)));
+    document.querySelectorAll<HTMLElement>('[data-os-text]').forEach((el) => (el.hidden = el.dataset.osText !== os));
+  };
+  osButtons.forEach((b) => b.addEventListener('click', () => setOs(b.dataset.os!)));
+  if (!/Windows/.test(navigator.userAgent)) setOs('mac');
+
+  // Prompt builder
+  const boxes = [...document.querySelectorAll<HTMLInputElement>('[data-part]')];
+  const note = document.getElementById('note')!;
+  const notes = [
+    'Claude has to guess: which rides, for whom, and what "finished" means.',
+    'Better. Still plenty of guessing.',
+    'Getting there. You could hand this to a person.',
+    'Nearly. One gap left for Claude to fill.',
+    'That\'s a proper brief. It takes about a minute to write.',
+  ];
+  boxes.forEach((box) =>
+    box.addEventListener('change', () => {
+      document.querySelector<HTMLElement>(`[data-for="${box.dataset.part}"]`)!.hidden = !box.checked;
+      note.textContent = notes[boxes.filter((b) => b.checked).length];
+    }),
+  );
+</script>
+
+<style>
+  [hidden] { display: none !important; }
+  .narrow { max-width: 860px; }
+  .guide-hero { padding: 88px 0 72px; }
+  h1 {
+    font-weight: 800; font-size: clamp(2.3rem, 6vw, 4rem); line-height: 1.05;
+    letter-spacing: -0.02em; margin-bottom: 26px;
+  }
+  h1 span { color: var(--blue); }
+  .lede { max-width: 680px; }
+  .band { padding: 72px 0; border-top: 1px solid var(--hairline); }
+  .band--alt { background: var(--paper-alt); }
+  .small { font-size: 16px; line-height: 1.5; color: var(--muted); }
+  .band a:not(.btn) { text-decoration: underline; text-underline-offset: 3px; }
+  code { font-family: ui-monospace, 'Cascadia Code', Consolas, Menlo, monospace; }
+  kbd {
+    font: 600 0.82em var(--font-body); padding: 2px 7px; border-radius: 4px; color: var(--ink);
+    background: var(--white); border: 1px solid #C9C4B8; border-bottom-width: 2px; white-space: nowrap;
+  }
+
+  /* the dark "you type this" panel */
+  .term { margin: 26px 0 0; background: var(--ink); color: var(--white); border-radius: var(--radius-media); padding: 26px 28px; }
+  .term__line { font: 400 18px/1.6 ui-monospace, 'Cascadia Code', Consolas, Menlo, monospace; text-wrap: wrap; }
+  .term__line > span[aria-hidden] { color: var(--sky); }
+  .term figcaption { margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.18); font-size: 16px; line-height: 1.55; color: var(--pale-blue); }
+
+  .routes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 28px; align-items: start; }
+  .card { background: var(--white); border: 1px solid var(--hairline); border-radius: var(--radius-media); padding: 26px; }
+  .card h3 { font-size: 21px; }
+  .card .tag { margin: 4px 0 18px; color: var(--muted); font-size: 16px; }
+  .card ol { margin: 0; padding-left: 22px; font-size: 17px; line-height: 1.55; color: var(--body); }
+  .card li + li { margin-top: 8px; }
+  .seg { display: flex; border: 1px solid var(--navy); border-radius: var(--radius); overflow: hidden; margin-bottom: 18px; }
+  .seg button { flex: 1; min-height: 42px; border: 0; background: none; color: var(--navy); font: 600 15px var(--font-display); cursor: pointer; }
+  .seg button[aria-pressed='true'] { background: var(--navy); color: var(--white); }
+  .seg button:focus-visible { outline-offset: -4px; outline-color: var(--sky); }
+
+  .copy { display: flex; align-items: center; gap: 12px; margin: 8px 0 18px; padding: 8px 8px 8px 14px; background: var(--ink); color: var(--white); border-radius: var(--radius); }
+  .copy code { flex: 1; min-width: 0; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+  .card .copy[data-os-text] code { font-size: 13px; }
+  .copy button { flex: none; min-width: 76px; min-height: 40px; border: 1px solid rgba(255,255,255,.4); border-radius: var(--radius); background: none; color: inherit; font: 600 14px var(--font-display); cursor: pointer; }
+  .copy button:hover { background: var(--white); color: var(--navy); }
+  .card .copy[data-os-text] { flex-direction: column; align-items: stretch; padding: 12px; }
+  .copy--light { background: var(--white); color: var(--ink); border: 1px solid var(--hairline); margin: 0 0 8px; }
+  .copy--light code { font-size: 16px; }
+  .copy--light button { border-color: var(--navy); color: var(--navy); }
+  .copy--light button:hover { background: var(--navy); color: var(--white); }
+
+  .steps { list-style: none; counter-reset: s; margin: 30px 0 0; padding: 0; display: grid; gap: 26px; }
+  .steps li { counter-increment: s; position: relative; padding-left: 52px; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 4px; font: 800 34px/1.2 var(--font-display); color: var(--blue); }
+  .steps p { font-size: 17px; line-height: 1.5; color: var(--body); }
+
+  .builder { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px; margin-top: 28px; }
+  .builder__opts { display: grid; gap: 10px; align-content: start; }
+  .builder label { display: flex; gap: 12px; padding: 14px 16px; background: var(--white); border: 1px solid var(--hairline); border-radius: var(--radius); cursor: pointer; }
+  .builder label:hover, .builder label:has(:checked) { border-color: var(--blue); }
+  .builder input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--blue); }
+  .builder strong { display: block; font: 600 16px/1.4 var(--font-display); }
+  .builder small { display: block; margin-top: 2px; font-size: 15px; line-height: 1.45; color: var(--body); }
+  .builder__out { margin: 0; display: flex; flex-direction: column; min-height: 400px; }
+  .builder__out .term__line { font-size: 16px; }
+  .part { color: var(--sky-light); }
+  .builder__note { margin-top: auto; padding-top: 18px; font-size: 16px; line-height: 1.5; color: var(--pale-blue); }
+
+  .modes, .trouble { margin: 28px 0 0; }
+  .modes > div, .trouble > div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 24px; padding: 18px 0; border-top: 1px solid var(--hairline); }
+  .trouble > div { grid-template-columns: 250px minmax(0, 1fr); border-color: #D6D1C5; }
+  dt { font: 700 18px/1.35 var(--font-display); color: var(--navy); }
+  dd { margin: 0; font-size: 17px; line-height: 1.55; color: var(--body); }
+  .modes dd span { display: block; color: var(--muted); }
+  .trouble :global(code) { font: 600 0.9em ui-monospace, Consolas, Menlo, monospace; color: var(--ink); }
+  .trouble :global(kbd) { font: 600 0.82em var(--font-body); padding: 2px 7px; border-radius: 4px; color: var(--ink); background: var(--white); border: 1px solid #C9C4B8; border-bottom-width: 2px; }
+  .rule { margin: 26px 0 0; padding-top: 26px; border-top: 1px solid var(--hairline); color: var(--ink); font-weight: 600; }
+
+  table { width: 100%; border-collapse: collapse; margin-bottom: 34px; }
+  tr { border-top: 1px solid var(--hairline); }
+  th, td { padding: 13px 0; text-align: left; vertical-align: top; font-size: 17px; line-height: 1.5; }
+  th { width: 150px; padding-right: 20px; font-weight: 600; color: var(--navy); white-space: nowrap; }
+  td { color: var(--body); }
+
+  @media (max-width: 760px) {
+    .guide-hero { padding: 52px 0 48px; }
+    .band { padding: 52px 0; }
+    .routes, .builder { grid-template-columns: minmax(0, 1fr); }
+    .term { padding: 20px; }
+    .builder__out { min-height: 380px; }
+    .modes > div, .trouble > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+    .steps li { padding-left: 38px; }
+    .steps li::before { font-size: 28px; }
+    th { width: 118px; }
+  }
+</style>
