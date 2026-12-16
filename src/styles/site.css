@@ -436,3 +436,19 @@
   .hero--single .hero__collage--1 .hero__tile { aspect-ratio: auto; height: 100%; }
   .hero--single .hero__tile img { object-position: 85% 40% !important; }
 }
+
+/* Inner-page header with a photo: headline across the top, text and photo side by side below it. */
+.phero--photo .phero__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 56px; row-gap: 0; align-items: center; }
+.phero--photo .phero__text { display: contents; }
+.phero--photo .phero__back, .phero--photo .hero__eyebrow { grid-column: 1 / -1; justify-self: start; }
+.phero--photo .phero__h1 { grid-column: 1 / -1; max-width: none; margin-bottom: 36px; }
+.phero--photo .phero__sub { grid-column: 1; grid-row: 3; max-width: none; align-self: end; margin-bottom: 28px; }
+.phero--photo .btn-row { grid-column: 1; grid-row: 4; align-self: start; }
+.phero__photo { grid-column: 2; grid-row: 3 / 5; margin: 0; border-radius: var(--radius-media); overflow: hidden; background: var(--ink); }
+.phero__photo img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+@media (max-width: 760px) {
+  .phero--photo .phero__inner { grid-template-columns: minmax(0, 1fr); }
+  .phero--photo .phero__text { display: block; }
+  .phero__photo { grid-column: 1; grid-row: 1; margin-bottom: 28px; }
+}
+.quote__photo { display: block; width: 100%; height: 220px; object-fit: cover; object-position: 50% 35%; border-radius: var(--radius); margin-bottom: 20px; }
