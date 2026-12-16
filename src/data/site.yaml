@@ -28,14 +28,11 @@ links:
   web3forms_key: "44d7fae8-ae2d-4ace-8103-b86136588286"
   # Email subject; {type} becomes the option they picked, e.g. "Mentoring enquiry from howtospeakdata.com"
   enquiry_subject: "{type} enquiry from howtospeakdata.com"
-  # The "What can I help with?" choices. event: true also asks for dates, location and audience size.
+  # The optional "What can I help with?" dropdown. Each page pre-selects its own option; the homepage leaves it blank.
   enquiry_types:
     - label: "Keynote"
-      event: true
     - label: "Event emcee"
-      event: true
     - label: "Workshop or training"
-      event: true
     - label: "Presentation mentoring"
     - label: "Brand partnership"
     - label: "Something else"
