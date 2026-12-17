@@ -65,6 +65,12 @@
   ],
   "newsletter": [
     {
+      "title": "Analytics in 2027: perspectives from the consultants",
+      "url": "https://howtospeakdata.substack.com/p/analytics-in-2027-perspectives-from",
+      "date": "2026-12-14",
+      "thumb": "https://substackcdn.com/image/fetch/$s_!h6MG!,w_800,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F0ebae24c-64d5-47f4-85fc-23aaaa97a0aa_1845x843.png"
+    },
+    {
       "title": "The Top Ten Charts from the Movies",
       "url": "https://howtospeakdata.substack.com/p/the-top-ten-charts-from-the-movies",
       "date": "2026-12-08",
@@ -87,12 +93,6 @@
       "url": "https://howtospeakdata.substack.com/p/data-storytelling-highlights-of-the",
       "date": "2026-11-09",
       "thumb": "https://substackcdn.com/image/fetch/$s_!WPdq!,w_800,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ffb564d12-6211-47b6-a305-793221e6ac85_1903x1057.png"
-    },
-    {
-      "title": "Claude’s Desktop App: A UX That Needs Work",
-      "url": "https://howtospeakdata.substack.com/p/claudes-desktop-app-a-ux-that-needs",
-      "date": "2026-10-22",
-      "thumb": "https://substack-post-media.s3.amazonaws.com/public/images/bbba4bc0-9d20-4980-9626-128992ed45f2_713x397.png"
     }
   ]
 }
