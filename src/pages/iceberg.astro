@@ -48,6 +48,7 @@ import shareImage from '../assets/iceberg-share.jpg';
       <p id="shareNote"></p>
       <div class="sharerow" id="shareRow"><input id="shareUrl" readonly aria-label="Share link"><button id="copyBtn" class="primary">Copy link</button></div>
     </div>
+    <button id="drawInstead2" class="canvasbtn" data-m="review">✎ Draw it instead</button>
     <div class="stage" id="stageBox">
       <canvas id="cv" aria-label="Iceberg simulation"></canvas>
       <div class="drop" id="drop">
@@ -282,10 +283,10 @@ function startDraw(){body=null;ghost=null;fromBox=null;
   box=DRAWBOX;waterY=DRAW_W;imgAlpha=0;setMode('draw');$('l1').textContent='As you drew it';resetReadout();
   $('msg').innerHTML='<b>Draw an iceberg</b> anywhere: above, below or across the waterline. Grab it to toss it around.'}
 function drop(){if(!body||!ghost)return;const b=makeBody(ghost);Object.assign(body,b);phys=true;resetReadout()}
-function resetReadout(){$('rh').textContent=body?'Settling…':'Draw an iceberg to see how it floats';['b1','b2'].forEach(i=>$(i).style.width=0);$('v1').textContent=$('v2').textContent='–';
+function resetReadout(){$('result').classList.toggle('waiting',!body);$('rh').textContent=body?'Settling…':'Draw an iceberg to see how it floats';['b1','b2'].forEach(i=>$(i).style.width=0);$('v1').textContent=$('v2').textContent='–';
   $('rtext').textContent='Share of the iceberg above water.';
   if(mode==='float')$('msg').innerHTML='<b>Grab the iceberg</b> to push it around, or drop it again from the slide\'s pose.'}
-function readout(){if(!body)return;const now=1-body.sf,deg=Math.round(((body.a*180/Math.PI)%360+540)%360-180);
+function readout(){if(!body)return;$('result').classList.remove('waiting');const now=1-body.sf,deg=Math.round(((body.a*180/Math.PI)%360+540)%360-180);
   $('b1').style.width=(slideAbove*100).toFixed(1)+'%';$('v1').textContent=Math.round(slideAbove*100)+'%';
   $('b2').style.width=(now*100).toFixed(1)+'%';$('v2').textContent=Math.round(now*100)+'%';
   if(!body.settled){$('rh').textContent='Settling…';return}
@@ -374,7 +375,7 @@ dz.addEventListener('dragleave',()=>$('drop').classList.remove('over'));
 dz.addEventListener('drop',e=>{e.preventDefault();$('drop').classList.remove('over');loadFile(e.dataTransfer.files[0])});
 $('file').addEventListener('change',e=>{loadFile(e.target.files[0]);e.target.value=''});
 $('example').addEventListener('click',()=>loadSource(exampleSlide()));
-$('drawBtn').addEventListener('click',startDraw);$('drawInstead').addEventListener('click',startDraw);
+$('drawBtn').addEventListener('click',startDraw);$('drawInstead').addEventListener('click',startDraw);$('drawInstead2').addEventListener('click',startDraw);
 $('drop2').addEventListener('click',drop);
 $('s1').addEventListener('click',()=>{if(mode==='empty'){$('file').click();return}$('confirm').hidden=false;$('yes').focus()});
 $('s2').addEventListener('click',()=>{if((mode==='float'||mode==='draw')&&img)redetectKeep()});
@@ -551,4 +552,9 @@ setMode('empty');size();requestAnimationFrame(loop);openShare();
 }
 .ice .sharebox{position:relative;margin:0 0 12px;padding-right:48px}
 .ice .shareclose{position:absolute;top:6px;right:6px;min-height:36px;width:36px;padding:0;justify-content:center;font-size:22px;border:0;color:#14336B}
+
+.ice .result.waiting{display:none!important}
+.ice .canvasbtn{position:absolute;z-index:3;top:18px;right:18px;background:#fff;color:#14336B;border:2px solid #fff;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.ice .canvasbtn:hover{background:#F2A93B;border-color:#F2A93B;color:#0B1220}
+@media(max-width:1099px){.ice .canvasbtn{top:12px;right:12px}}
 </style>
