@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import '../styles/site.css';
 import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ContactBand from '../components/ContactBand.astro';
@@ -17,13 +18,15 @@ interface Props {
   contact?: false | Record<string, unknown>;
   /** Unlisted page: ask search engines to skip it. */
   noindex?: boolean;
+  /** Link-preview image (1200×630 works best); defaults to the keynote photo. */
+  shareImage?: ImageMetadata;
 }
-const { title = site.site.title, description = site.site.description, jsonLd = [], contact = {}, noindex = false } = Astro.props;
+const { title = site.site.title, description = site.site.description, jsonLd = [], contact = {}, noindex = false, shareImage = hero } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // Only on the built site, so local previews don't count as visits.
 const preview = import.meta.env.PUBLIC_PREVIEW === '1';
 const cfToken = import.meta.env.PROD && !preview ? site.site.cloudflare_analytics_token : '';
-const ogImage = await getImage({ src: hero, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const ogImage = await getImage({ src: shareImage, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
 
 const person = {
   '@context': 'https://schema.org',

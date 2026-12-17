@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import episodes from '../assets/photos/ai-analyst-episodes.png';
+import shareCard from '../assets/photos/ai-analyst-og.png';
 import { site, asset } from '../lib/site';
 
 const show = 'https://aianalyst.howtospeakdata.com/';
@@ -51,20 +52,25 @@ const needs = [
 ---
 <Base
   noindex
+  contact={false}
+  shareImage={shareCard}
   title="Appearing on The AI Analyst · How To Speak Data"
   description="What to expect as a guest on The AI Analyst, Andy Cotgreave's live conversation show about AI and data analysis."
 >
-  <section class="hero">
-    <div class="wrap narrow">
-      <p class="eyebrow">Guest info sheet</p>
-      <h1>Appearing on <a href={show}>The AI Analyst</a></h1>
-      <p class="lede">
+  <section class="phero">
+    <div class="wrap narrow phero__inner">
+      <p class="hero__eyebrow">Guest info sheet</p>
+      <h1 class="phero__h1">Appearing on <a href={show}>The AI Analyst</a></h1>
+      <p class="phero__sub">
         A live conversation show, hosted by <a href={home}>Andy Cotgreave</a>, about what is really happening where AI meets data
         analysis. <a href={show}>The first season’s</a> “?” was intentional: we don’t assume AI is replacing the analyst, and we
         don’t assume it isn’t.
       </p>
-      <p class="lede">For 2027, the question mark is going: the transition has happened.</p>
+      <p class="phero__sub last">For 2027, the question mark is going: the transition has happened.</p>
     </div>
+  </section>
+
+  <section class="shots-band">
     <div class="wrap shots">
       <a href={show} aria-label="Past episodes of The AI Analyst">
         <Image src={episodes} alt="Promotional thumbnails for eight past episodes of The AI Analyst, featuring guests including Charles Schaefer, Gabrielle Mérite, Mark Brocato, Francois Ajenstat, Ellie Fields, Enrico Bertini and Elijah Meeks." widths={[700, 1322]} sizes="(max-width: 1100px) 100vw, 1100px" />
@@ -100,7 +106,7 @@ const needs = [
         artists. Conversation themes include:
       </p>
       <div class="grid">
-        {themes.map(([k, v]) => (<div class="card"><h3>{k}</h3><p>{v}</p></div>))}
+        {themes.map(([k, v]) => (<div class="theme"><h3>{k}</h3><p>{v}</p></div>))}
       </div>
     </div>
   </section>
@@ -136,6 +142,7 @@ const needs = [
       </ul>
       <div class="cta">
         <p>To get started, email Andy at <a href={`mailto:${email}?subject=The%20AI%20Analyst`}>{email}</a> and we’ll book the planning call.</p>
+        <button type="button" class="copy-email" data-copy={email}>Copy</button>
       </div>
     </div>
   </section>
@@ -143,16 +150,15 @@ const needs = [
 
 <style>
   .narrow { max-width: 860px; }
-  .hero { padding: 88px 0 56px; }
-  h1 {
-    font-weight: 800; font-size: clamp(2.3rem, 6vw, 4rem); line-height: 1.05;
-    letter-spacing: -0.02em; margin-bottom: 26px;
-  }
-  h1 a { color: var(--blue); }
-  h1 a:hover { color: var(--navy); }
+  .phero__h1 a { color: var(--sky-light); }
+  .phero__h1 a:hover { color: var(--white); text-decoration: none; }
+  .phero__sub { margin-bottom: 18px; }
+  .phero__sub.last { margin-bottom: 0; }
+  .phero__sub a { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
+  .phero__sub a:hover { color: var(--sky-light); }
   .lede { max-width: 680px; }
-  .hero .lede a { text-decoration: underline; text-underline-offset: 3px; }
-  .shots { max-width: 1100px; margin-top: 52px; }
+  .shots-band { padding: 56px 0; background: var(--paper); }
+  .shots { max-width: 1100px; }
   .shots img { display: block; width: 100%; height: auto; border-radius: var(--radius-media); }
 
   .band { padding: 72px 0; border-top: 1px solid var(--hairline); }
@@ -166,9 +172,9 @@ const needs = [
   dd { margin: 0; font-size: 17px; line-height: 1.55; color: var(--body); }
 
   .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 28px; }
-  .card { background: var(--white); border: 1px solid var(--hairline); border-radius: var(--radius-media); padding: 24px; }
-  .card h3 { font-size: 20px; margin-bottom: 8px; color: var(--navy); }
-  .card p { font-size: 17px; line-height: 1.55; color: var(--body); }
+  .theme { background: var(--white); border: 1px solid var(--hairline); border-radius: var(--radius-media); padding: 24px; }
+  .theme h3 { font-size: 20px; margin-bottom: 8px; color: var(--navy); }
+  .theme p { font-size: 17px; line-height: 1.55; color: var(--body); }
 
   .steps { list-style: none; counter-reset: s; margin: 30px 0 0; padding: 0; display: grid; gap: 26px; }
   .steps li { counter-increment: s; position: relative; padding-left: 52px; }
@@ -181,11 +187,19 @@ const needs = [
   .checks li { position: relative; padding: 14px 0 14px 36px; border-top: 1px solid var(--hairline); font-size: 17px; line-height: 1.5; color: var(--body); }
   .checks li::before { content: '✓'; position: absolute; left: 4px; top: 13px; font-weight: 700; color: var(--blue); }
   .cta { margin-top: 34px; padding: 26px 28px; background: var(--navy); color: var(--white); border-radius: var(--radius-media); }
-  .cta p { font-size: 18px; line-height: 1.5; }
+  .cta { display: flex; align-items: center; gap: 20px; }
+  .cta p { flex: 1; font-size: 18px; line-height: 1.5; }
+  .copy-email {
+    flex: none; min-width: 84px; padding: 8px 16px; border-radius: var(--radius); cursor: pointer;
+    font: 600 15px var(--font-display); background: transparent; color: var(--white);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+  }
+  .copy-email:hover { background: var(--white); color: var(--navy); }
   .band .cta a { color: var(--white); }
 
   @media (max-width: 760px) {
-    .hero { padding: 52px 0 40px; }
+    .shots-band { padding: 36px 0; }
+    .cta { flex-direction: column; align-items: flex-start; }
     .band { padding: 52px 0; }
     .grid { grid-template-columns: minmax(0, 1fr); }
     .rows > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
