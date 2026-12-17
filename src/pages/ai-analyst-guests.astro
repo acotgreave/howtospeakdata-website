@@ -1,0 +1,196 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import episodes from '../assets/photos/ai-analyst-episodes.png';
+import { site, asset } from '../lib/site';
+
+const show = 'https://aianalyst.howtospeakdata.com/';
+const email = site.site.email;
+const home = asset('');
+const playlist = 'https://www.youtube.com/playlist?list=PLTxpUfdl7jdJm2jZ8T7VV0zCTV_ARnch9';
+const [dtd, bbod] = site.books;
+const a = (url: string, text: string) => `<a href="${url}">${text}</a>`;
+
+const about = [
+  ['Format', 'A 30–40 minute live, unscripted conversation between Andy and guest. Live is preferred but not mandatory.'],
+  ['Where it airs', `Streamed live to ${a(site.links.linkedin, 'LinkedIn')} and ${a(site.links.youtube, 'YouTube')} via StreamYard, with the recording kept on ${a(playlist, 'YouTube')}.`],
+  ['Audience', 'Data practitioners (analysts, BI developers, data visualisation designers, data leaders and educators), plus my wider How To Speak Data community.'],
+  ['Tone', 'Direct, curious and not corporate. Opinionated. No sales pitches.'],
+  ['Host', `${a(home, 'Andy Cotgreave')}, keynote speaker, author of ${a(bbod.url, '<em>The Big Book of Dashboards</em>')} and co-author of ${a(dtd.url, '<em>Dashboards That Deliver</em>')}.`],
+];
+
+const themes = [
+  ['The provocation', 'The guest stakes out a strong position and we test it: semantic layers are overrated; analysts were never really chart makers; dataviz “best practice” is a rule of thumb promoted to natural law.'],
+  ['Show and tell', 'Screens shared, things built. Enrico Bertini and Andy compared AI-built teaching tools, including what failed, and built a new one live.'],
+  ['The big picture', 'Stepping back to ask what AI is doing to the analyst’s role, the hype cycle and the craft of visualisation itself.'],
+  ['The builder’s view', 'Founders explain the bet they’re making on how analysis will work, and Andy pushes on it.'],
+];
+
+const why = [
+  ['Room to think', 'It’s a conversation, not an interview with gotchas.'],
+  ['Your work, front and centre', 'Your book, newsletter, course or project is named in the promotion, mentioned on air and linked in every follow-up.'],
+  ['Promotion before the show', 'A LinkedIn event, a registration page and social posts across Andy’s channels.'],
+  ['Life after the show', 'The recording stays on YouTube, and each episode becomes a How To Speak Data Substack write-up with three key takeaways, plus clips.'],
+  ['Assets for you', 'You’re welcome to share the recording and any clips on your own channels.'],
+];
+
+const steps = [
+  ['Planning call', 'about 30 minutes', 'We find the angle: the argument you want to make, the thing you’re building, or the question you can’t stop thinking about.'],
+  ['Show plan', 'a few days ahead', 'Andy shares a running-order doc. It lists segments and likely questions, but nothing is scripted.'],
+  ['Live show', '30–40 minutes, usually 4pm UK time', 'You join a private StreamYard link in your browser 15 minutes early for a sound check; nothing to install.'],
+  ['After the show', 'over the following month', 'The recording, Substack takeaways and follow-up posts go out, and I’ll send you the links to share.'],
+];
+
+const needs = [
+  'Two or three dates that work for a 4pm UK slot',
+  'A short bio (about 100 words) and a headshot',
+  'The links you want to promote: book, newsletter, site, socials',
+  'A mobile number for the day, in case of tech trouble',
+  'On the day: headphones, a stable connection and Chrome or Edge',
+];
+---
+<Base
+  noindex
+  title="Appearing on The AI Analyst · How To Speak Data"
+  description="What to expect as a guest on The AI Analyst, Andy Cotgreave's live conversation show about AI and data analysis."
+>
+  <section class="hero">
+    <div class="wrap narrow">
+      <p class="eyebrow">Guest info sheet</p>
+      <h1>Appearing on <a href={show}>The AI Analyst</a></h1>
+      <p class="lede">
+        A live conversation show, hosted by <a href={home}>Andy Cotgreave</a>, about what is really happening where AI meets data
+        analysis. <a href={show}>The first season’s</a> “?” was intentional: we don’t assume AI is replacing the analyst, and we
+        don’t assume it isn’t.
+      </p>
+      <p class="lede">For 2027, the question mark is going: the transition has happened.</p>
+    </div>
+    <div class="wrap shots">
+      <a href={show} aria-label="Past episodes of The AI Analyst">
+        <Image src={episodes} alt="Promotional thumbnails for eight past episodes of The AI Analyst, featuring guests including Charles Schaefer, Gabrielle Mérite, Mark Brocato, Francois Ajenstat, Ellie Fields, Enrico Bertini and Elijah Meeks." widths={[700, 1322]} sizes="(max-width: 1100px) 100vw, 1100px" />
+      </a>
+    </div>
+  </section>
+
+  <section class="band band--alt">
+    <div class="wrap narrow">
+      <h2 class="h2">About the show</h2>
+      <dl class="rows">
+        {about.map(([k, v]) => (<div><dt>{k}</dt><dd set:html={v} /></div>))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap narrow">
+      <h2 class="h2">Vision</h2>
+      <p class="lede">
+        How is AI impacting all aspects of data analysis? From dashboard creation, to data art, to data
+        architecture, it is all in scope. People should finish an episode further informed about the positive and
+        negative impacts of Gen AI on their roles, their technology platform and greater society.
+      </p>
+    </div>
+  </section>
+
+  <section class="band band--alt">
+    <div class="wrap narrow">
+      <h2 class="h2">Conversations so far</h2>
+      <p class="lede">
+        <a href={show}>Guests have included</a> data researchers, founders of new AI analytics tools, philosophers, data leaders, and
+        artists. Conversation themes include:
+      </p>
+      <div class="grid">
+        {themes.map(([k, v]) => (<div class="card"><h3>{k}</h3><p>{v}</p></div>))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap narrow">
+      <h2 class="h2">Why come on the show</h2>
+      <p class="lede">You get 30–40 minutes in front of an engaged data audience to share your ideas.</p>
+      <dl class="rows">
+        {why.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="band band--alt">
+    <div class="wrap narrow">
+      <h2 class="h2">How an episode works</h2>
+      <p class="lede">
+        Your total commitment is roughly two hours: a planning call, a quick review of the show plan, and the live
+        show itself.
+      </p>
+      <ol class="steps">
+        {steps.map(([k, when, v]) => (<li><h3>{k} <span>{when}</span></h3><p>{v}</p></li>))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap narrow">
+      <h2 class="h2">What I need from you</h2>
+      <ul class="checks">
+        {needs.map((n) => <li>{n}</li>)}
+      </ul>
+      <div class="cta">
+        <p>To get started, email Andy at <a href={`mailto:${email}?subject=The%20AI%20Analyst`}>{email}</a> and we’ll book the planning call.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .narrow { max-width: 860px; }
+  .hero { padding: 88px 0 56px; }
+  h1 {
+    font-weight: 800; font-size: clamp(2.3rem, 6vw, 4rem); line-height: 1.05;
+    letter-spacing: -0.02em; margin-bottom: 26px;
+  }
+  h1 a { color: var(--blue); }
+  h1 a:hover { color: var(--navy); }
+  .lede { max-width: 680px; }
+  .hero .lede a { text-decoration: underline; text-underline-offset: 3px; }
+  .shots { max-width: 1100px; margin-top: 52px; }
+  .shots img { display: block; width: 100%; height: auto; border-radius: var(--radius-media); }
+
+  .band { padding: 72px 0; border-top: 1px solid var(--hairline); }
+  .band--alt { background: var(--paper-alt); }
+  .band a:not(.btn) { text-decoration: underline; text-underline-offset: 3px; }
+
+  .rows { margin: 28px 0 0; }
+  .rows > div { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 24px; padding: 18px 0; border-top: 1px solid var(--hairline); }
+  .band--alt .rows > div { border-color: #D6D1C5; }
+  dt { font: 700 18px/1.35 var(--font-display); color: var(--navy); }
+  dd { margin: 0; font-size: 17px; line-height: 1.55; color: var(--body); }
+
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 28px; }
+  .card { background: var(--white); border: 1px solid var(--hairline); border-radius: var(--radius-media); padding: 24px; }
+  .card h3 { font-size: 20px; margin-bottom: 8px; color: var(--navy); }
+  .card p { font-size: 17px; line-height: 1.55; color: var(--body); }
+
+  .steps { list-style: none; counter-reset: s; margin: 30px 0 0; padding: 0; display: grid; gap: 26px; }
+  .steps li { counter-increment: s; position: relative; padding-left: 52px; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; font: 800 34px/1.1 var(--font-display); color: var(--blue); }
+  .steps h3 { font-size: 20px; color: var(--navy); }
+  .steps h3 span { font: 400 16px var(--font-body); color: var(--muted); margin-left: 6px; }
+  .steps p { font-size: 17px; line-height: 1.55; color: var(--body); margin-top: 4px; }
+
+  .checks { list-style: none; margin: 28px 0 0; padding: 0; }
+  .checks li { position: relative; padding: 14px 0 14px 36px; border-top: 1px solid var(--hairline); font-size: 17px; line-height: 1.5; color: var(--body); }
+  .checks li::before { content: '✓'; position: absolute; left: 4px; top: 13px; font-weight: 700; color: var(--blue); }
+  .cta { margin-top: 34px; padding: 26px 28px; background: var(--navy); color: var(--white); border-radius: var(--radius-media); }
+  .cta p { font-size: 18px; line-height: 1.5; }
+  .band .cta a { color: var(--white); }
+
+  @media (max-width: 760px) {
+    .hero { padding: 52px 0 40px; }
+    .band { padding: 52px 0; }
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .rows > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+    .steps li { padding-left: 38px; }
+    .steps li::before { font-size: 28px; }
+    .steps h3 span { display: block; margin: 2px 0 0; }
+  }
+</style>
