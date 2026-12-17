@@ -48,6 +48,7 @@ import shareImage from '../assets/iceberg-share.jpg';
       <p id="shareNote"></p>
       <div class="sharerow" id="shareRow"><input id="shareUrl" readonly aria-label="Share link"><button id="copyBtn" class="primary">Copy link</button></div>
     </div>
+    <button id="goBtn" class="canvasbtn gobtn" style="display:none">Go: let it float ▶</button>
     <button id="drawInstead2" class="canvasbtn" data-m="review">✎ Draw it instead</button>
     <div class="stage" id="stageBox">
       <canvas id="cv" aria-label="Iceberg simulation"></canvas>
@@ -120,12 +121,12 @@ import shareImage from '../assets/iceberg-share.jpg';
 {
 const $=id=>document.getElementById(id);
 const cv=$('cv'),ctx=cv.getContext('2d');
-const RHO_I=0.917,RHO_W=1.025,DRAWBOX={x:0,y:0,w:1000,h:600},DRAW_W=230;
+const RHO_I=0.917,RHO_W=1.025,DRAWBOX={x:0,y:0,w:1000,h:600},DRAW_W=300;
 let mode='empty',W=0,H=0,dpr=1;
 let img=null,imgW=0,imgH=0,work=null,det=null,seed=null;
 let body=null,init=null,waterY=DRAW_W,ghost=null,slideAbove=null,ghostLabel='';
 let box=DRAWBOX,fromBox=null,t0=0,phys=false,imgAlpha=0;
-let grab=null,dragWater=false,stroke=null,last=0,acc=0,wave=0,frame=0;
+let pending=null,grab=null,dragWater=false,stroke=null,last=0,acc=0,wave=0,frame=0;
 
 /* ---------- geometry ---------- */
 function props(P){let A=0,cx=0,cy=0;for(let i=0,n=P.length;i<n;i++){const a=P[i],b=P[(i+1)%n],c=a[0]*b[1]-b[0]*a[1];A+=c;cx+=(a[0]+b[0])*c;cy+=(a[1]+b[1])*c}
@@ -258,7 +259,8 @@ const wideMQ=matchMedia('(min-width:1100px)');const ro=new ResizeObserver(size);
 function toWorld(e){const r=cv.getBoundingClientRect(),v=view();return[(e.clientX-r.left-v.ox)/v.s,(e.clientY-r.top-v.oy)/v.s]}
 
 /* ---------- modes ---------- */
-function setMode(m){mode=m;$('ice').dataset.mode=m;$('confirm').hidden=true;$('sharebox').hidden=true;updateShare();
+function setPending(P){pending=P;$('goBtn').style.display=P?'':'none'}
+function setMode(m){mode=m;setPending(null);$('ice').dataset.mode=m;$('confirm').hidden=true;$('sharebox').hidden=true;updateShare();
   if(m==='empty')$('msg').innerHTML='<b>Start with your iceberg slide.</b> Paste it, drop it on the picture below, or choose a file.';updateSteps()}
 function updateSteps(){const cur=mode==='empty'?1:mode==='review'?2:3;
   ['s1','s2','s3'].forEach((id,i)=>{const b=$(id);b.classList.toggle('on',i+1===cur);b.classList.toggle('done',i+1<cur);if(i+1===cur)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
@@ -279,14 +281,15 @@ function startFloat(){
 function startDraw(){body=null;ghost=null;fromBox=null;
   if(img){// keep the picture so it can be traced; the sea line stays where it was found or set
     box={x:0,y:0,w:imgW,h:imgH};imgAlpha=1;setMode('draw');$('l1').textContent='Your slide';resetReadout();
-    $('msg').innerHTML='<b>Trace around the iceberg</b> in your picture. When you let go, it floats. The blue line is the sea surface.';return}
+    if(!det||!det.found)waterY=imgH/2;
+    $('msg').innerHTML='<b>Trace around the iceberg</b> in your picture, then press <b>Go</b>. Drag the blue sea line to move it.';return}
   box=DRAWBOX;waterY=DRAW_W;imgAlpha=0;setMode('draw');$('l1').textContent='As you drew it';resetReadout();
-  $('msg').innerHTML='<b>Draw an iceberg</b> anywhere: above, below or across the waterline. Grab it to toss it around.'}
+  $('msg').innerHTML='<b>Draw an iceberg</b> anywhere: above, below or across the sea line. Then press <b>Go</b>.'}
 function drop(){if(!body||!ghost)return;const b=makeBody(ghost);Object.assign(body,b);phys=true;resetReadout()}
-function resetReadout(){$('result').classList.toggle('waiting',!body);$('rh').textContent=body?'Settling…':'Draw an iceberg to see how it floats';['b1','b2'].forEach(i=>$(i).style.width=0);$('v1').textContent=$('v2').textContent='–';
+function resetReadout(){$('result').classList.toggle('waiting',!body);$('drop2').style.display=body?'':'none';$('rh').textContent=body?'Settling…':'Draw an iceberg to see how it floats';['b1','b2'].forEach(i=>$(i).style.width=0);$('v1').textContent=$('v2').textContent='–';
   $('rtext').textContent='Share of the iceberg above water.';
   if(mode==='float')$('msg').innerHTML='<b>Grab the iceberg</b> to push it around, or drop it again from the slide\'s pose.'}
-function readout(){if(!body)return;$('result').classList.remove('waiting');const now=1-body.sf,deg=Math.round(((body.a*180/Math.PI)%360+540)%360-180);
+function readout(){if(!body)return;$('result').classList.remove('waiting');$('drop2').style.display='';const now=1-body.sf,deg=Math.round(((body.a*180/Math.PI)%360+540)%360-180);
   $('b1').style.width=(slideAbove*100).toFixed(1)+'%';$('v1').textContent=Math.round(slideAbove*100)+'%';
   $('b2').style.width=(now*100).toFixed(1)+'%';$('v2').textContent=Math.round(now*100)+'%';
   if(!body.settled){$('rh').textContent='Settling…';return}
@@ -306,6 +309,10 @@ function scene(v,dk){const wy=waterY*v.s+v.oy;
     ctx.beginPath();ctx.arc(sx,sy,sr,0,7);ctx.fillStyle='#FFC94A';ctx.fill()}
   g=ctx.createLinearGradient(0,wy,0,H);g.addColorStop(0,'#0E6A8F');g.addColorStop(.4,'#0B3D66');g.addColorStop(1,'#061A30');
   ctx.fillStyle=g;ctx.fillRect(0,wy,W,H-wy);return wy}
+function seaLine(x0,x1,wy,text,handles=true){ctx.beginPath();ctx.moveTo(x0,wy);ctx.lineTo(x1,wy);ctx.strokeStyle='rgba(11,18,32,.75)';ctx.lineWidth=9;ctx.stroke();ctx.strokeStyle='#7DD3FC';ctx.lineWidth=4;ctx.stroke();
+  if(handles)for(const hx of[x0+14,x1-14]){ctx.beginPath();ctx.arc(hx,wy,8,0,7);ctx.fillStyle='#7DD3FC';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#0B1220';ctx.stroke()}
+  label(text,x0+30,wy-20,'#7DD3FC','#0B1220')}
+function drawPending(v){if(!pending)return;path(pending,v);ctx.fillStyle='rgba(255,255,255,.55)';ctx.fill();ctx.lineJoin='round';ctx.strokeStyle='rgba(11,18,32,.75)';ctx.lineWidth=9;ctx.stroke();ctx.strokeStyle='#F2A93B';ctx.lineWidth=4;ctx.stroke()}
 function waveLine(wy){ctx.beginPath();for(let x=0;x<=W;x+=8){const y=wy+Math.sin(x/38+wave)*1.4;x?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.strokeStyle='#7DD3FC';ctx.lineWidth=2;ctx.stroke()}
 function label(t,x,y,bg,fg,al){ctx.font='600 13px "Source Sans 3",sans-serif';const w=ctx.measureText(t).width+14;const X=al==='r'?x-w:x;
   ctx.fillStyle=bg;ctx.beginPath();ctx.roundRect?ctx.roundRect(X,y-11,w,22,4):ctx.rect(X,y-11,w,22);ctx.fill();ctx.fillStyle=fg;ctx.textBaseline='middle';ctx.fillText(t,X+7,y+1)}
@@ -325,8 +332,8 @@ function draw(){
     for(const hx of[x0+14,x1-14]){ctx.beginPath();ctx.arc(hx,wy,8,0,7);ctx.fillStyle='#7DD3FC';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#0B1220';ctx.stroke()}
     label(det&&det.found?'Sea surface · drag to adjust':'Sea surface (guessed) · drag to set',x1-30,wy-20,'#7DD3FC','#0B1220','r');return}
   if(mode==='empty'){waveLine(wy);return}
-  if(mode==='draw'&&img){const x0=Math.max(0,v.ox),x1=Math.min(W,v.ox+imgW*v.s);ctx.beginPath();ctx.moveTo(x0,wy);ctx.lineTo(x1,wy);
-    ctx.strokeStyle='rgba(11,18,32,.75)';ctx.lineWidth=9;ctx.stroke();ctx.strokeStyle='#7DD3FC';ctx.lineWidth=4;ctx.stroke();
+  if(mode==='draw'&&img){const x0=Math.max(0,v.ox),x1=Math.min(W,v.ox+imgW*v.s);
+    ctx.fillStyle='rgba(30,95,217,.3)';ctx.fillRect(x0,wy,x1-x0,Math.max(0,v.oy+imgH*v.s-wy));seaLine(x0,x1,wy,'Sea level · drag to move');drawPending(v);
     if(stroke&&stroke.length>1){ctx.beginPath();stroke.forEach(([x,y],i)=>{const X=x*v.s+v.ox,Y=y*v.s+v.oy;i?ctx.lineTo(X,Y):ctx.moveTo(X,Y)});
       ctx.lineJoin='round';ctx.strokeStyle='rgba(11,18,32,.75)';ctx.lineWidth=9;ctx.stroke();ctx.strokeStyle='#F2A93B';ctx.lineWidth=4;ctx.stroke()}
     return}
@@ -335,6 +342,8 @@ function draw(){
     ctx.lineJoin='round';ctx.strokeStyle=fade>.5?'#14336B':'#F2A93B';ctx.lineWidth=fade>.5?2:3;ctx.stroke()}
   ctx.globalAlpha=0.5*fade;ctx.fillStyle='#0B3D66';ctx.fillRect(0,wy,W,H-wy);ctx.globalAlpha=1;
   if(fade>0)waveLine(wy);
+  if(mode==='draw')seaLine(0,W,wy,body?'Sea level':'Sea level · drag to move',!body);
+  drawPending(v);
   if(stroke&&stroke.length>1){ctx.beginPath();stroke.forEach(([x,y],i)=>{const X=x*v.s+v.ox,Y=y*v.s+v.oy;i?ctx.lineTo(X,Y):ctx.moveTo(X,Y)});ctx.strokeStyle='#F2A93B';ctx.lineWidth=3;ctx.stroke()}
   if(ghost&&$('ghost').checked&&phys){path(ghost,v);ctx.setLineDash([7,6]);ctx.strokeStyle='#F2A93B';ctx.lineWidth=2;ctx.stroke();ctx.setLineDash([]);
     let top=ghost[0];for(const p of ghost)if(p[1]<top[1])top=p;label(ghostLabel,top[0]*v.s+v.ox+12,Math.max(14,top[1]*v.s+v.oy),'rgba(242,169,59,.95)','#0B1220')}
@@ -342,7 +351,7 @@ function draw(){
     arrow(gx,gy,L,'#E0457B');if(body.sub.A>0){const bx=body.sub.cx*v.s+v.ox,by=body.sub.cy*v.s+v.oy;arrow(bx,by,-L*Math.min(1.6,body.sf*RHO_W/RHO_I),'#0FA3B1');
       ctx.fillStyle='#0FA3B1';ctx.beginPath();ctx.arc(bx,by,6,0,7);ctx.fill();label('B buoyancy',bx+10,by+16,'#0FA3B1','#fff')}
     ctx.fillStyle='#E0457B';ctx.beginPath();ctx.arc(gx,gy,6,0,7);ctx.fill();label('G weight',gx+10,gy-16,'#E0457B','#fff')}
-  if(fade>.9)label('Sea level',W-10,wy+16,'rgba(11,18,32,.7)','#fff','r');
+  if(fade>.9&&mode!=='draw')label('Sea level',W-10,wy+16,'rgba(11,18,32,.7)','#fff','r');
 }
 function loop(now){const dt=Math.min(0.05,(now-(last||now))/1000);last=now;wave+=dt*1.2;
   if(mode==='float'){const e=now-t0;if(fromBox)imgAlpha=1-ease((e-300)/800);if(!phys&&e>1600)phys=true}
@@ -356,15 +365,20 @@ cv.addEventListener('pointerdown',e=>{const[x,y]=toWorld(e),v=view();
   if(mode==='review'){if(Math.abs(y*v.s+v.oy-(waterY*v.s+v.oy))<14){dragWater=true}else{seed=[x,y];if(!work)try{prepare()}catch(err){work=null}if(work)detect();waterY=det?det.water:waterY;reviewMsg()}cv.setPointerCapture(e.pointerId);return}
   if((mode==='float'||mode==='draw')&&body&&phys&&inPoly(pts(body),x,y)){const c=Math.cos(-body.a),s=Math.sin(-body.a),dx=x-body.x,dy=y-body.y;
     grab={lx:c*dx-s*dy,ly:s*dx+c*dy,tx:x,ty:y};cv.setPointerCapture(e.pointerId);return}
+  if(mode==='draw'&&(img||!body)&&Math.abs(y*v.s+v.oy-(waterY*v.s+v.oy))<14){dragWater=true;cv.setPointerCapture(e.pointerId);return}
   if(mode==='draw'){stroke=[[x,y]];cv.setPointerCapture(e.pointerId)}});
 cv.addEventListener('pointermove',e=>{const[x,y]=toWorld(e);
-  if(dragWater){waterY=Math.max(0,Math.min(imgH,y));if(det){det.water=waterY;det.found=true}return}
+  if(dragWater){waterY=Math.max(0,Math.min(img?imgH:box.h,y));if(det){det.water=waterY;det.found=true}return}
   if(grab){grab.tx=x;grab.ty=y;return}
   if(stroke){const p=stroke[stroke.length-1];if(Math.hypot(x-p[0],y-p[1])>3)stroke.push([x,y])}
   if(mode==='review'){const v=view();cv.style.cursor=Math.abs(e.clientY-cv.getBoundingClientRect().top-(waterY*v.s+v.oy))<14?'ns-resize':'crosshair'}
+  else if(mode==='draw'&&(img||!body)&&Math.abs(e.clientY-cv.getBoundingClientRect().top-(waterY*view().s+view().oy))<14)cv.style.cursor='ns-resize';
   else if(mode==='draw'||mode==='float')cv.style.cursor=body&&inPoly(pts(body),x,y)?'grab':mode==='draw'?'crosshair':'default'});
-function up(){if(dragWater){dragWater=false;reviewMsg()}grab=null;
-  if(stroke){const P=simplify(stroke,1.5);stroke=null;if(img&&P.length>=4&&props(P).A>600){det={poly:P,found:true,water:waterY};startFloat();return}if(P.length>=4&&props(P).A>600)floatDrawn(P,'How you drew it')}}
+function up(){if(dragWater){dragWater=false;if(mode==='review')reviewMsg()}grab=null;
+  if(stroke){const P=simplify(stroke,1.5);stroke=null;if(P.length>=4&&props(P).A>600){setPending(P);$('msg').innerHTML='<b>Happy with it?</b> Press <b>Go</b> to let it float, or draw again to replace it.'}}}
+function go(){const P=pending;if(!P)return;setPending(null);if(img){det={poly:P,found:true,water:waterY};startFloat();return}floatDrawn(P,'How you drew it');
+  $('msg').innerHTML='<b>Grab it</b> to toss it around, or draw another iceberg and press <b>Go</b>.'}
+$('goBtn').addEventListener('click',go);
 function floatDrawn(P,lbl){fromSlide=false;ghost=P;ghostLabel=lbl;slideAbove=aboveShare(P,waterY);body=makeBody(P);phys=true;$('sharebox').hidden=true;resetReadout();updateShare()}
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 
@@ -557,4 +571,8 @@ setMode('empty');size();requestAnimationFrame(loop);openShare();
 .ice .canvasbtn{position:absolute;z-index:3;top:18px;right:18px;background:#fff;color:#14336B;border:2px solid #fff;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.3)}
 .ice .canvasbtn:hover{background:#F2A93B;border-color:#F2A93B;color:#0B1220}
 @media(max-width:1099px){.ice .canvasbtn{top:12px;right:12px}}
+
+.ice .gobtn{top:auto;bottom:18px;right:18px;background:#F2A93B;border-color:#F2A93B;color:#0B1220;font-size:18px;padding:12px 22px}
+.ice .gobtn:hover{background:#fff;border-color:#fff}
+@media(max-width:1099px){.ice .gobtn{bottom:12px;right:12px}}
 </style>
