@@ -100,6 +100,19 @@ const needs = [
 
   <section class="band band--alt">
     <div class="wrap narrow">
+      <h2 class="h2">What I need from you</h2>
+      <ul class="checks">
+        {needs.map((n) => <li>{n}</li>)}
+      </ul>
+      <div class="cta">
+        <p>To get started, email Andy at <a href={`mailto:${email}?subject=The%20AI%20Analyst`}>{email}</a> and we’ll book the planning call.</p>
+        <button type="button" class="copy-email" data-copy={email}>Copy</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap narrow">
       <h2 class="h2">Conversations so far</h2>
       <p class="lede">
         <a href={show}>Guests have included</a> data researchers, founders of new AI analytics tools, philosophers, data leaders, and
@@ -111,7 +124,7 @@ const needs = [
     </div>
   </section>
 
-  <section class="band">
+  <section class="band band--alt">
     <div class="wrap narrow">
       <h2 class="h2">Why come on the show</h2>
       <p class="lede">You get 30–40 minutes in front of an engaged data audience to share your ideas.</p>
@@ -121,7 +134,7 @@ const needs = [
     </div>
   </section>
 
-  <section class="band band--alt">
+  <section class="band">
     <div class="wrap narrow">
       <h2 class="h2">How an episode works</h2>
       <p class="lede">
@@ -131,19 +144,6 @@ const needs = [
       <ol class="steps">
         {steps.map(([k, when, v]) => (<li><h3>{k} <span>{when}</span></h3><p>{v}</p></li>))}
       </ol>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="wrap narrow">
-      <h2 class="h2">What I need from you</h2>
-      <ul class="checks">
-        {needs.map((n) => <li>{n}</li>)}
-      </ul>
-      <div class="cta">
-        <p>To get started, email Andy at <a href={`mailto:${email}?subject=The%20AI%20Analyst`}>{email}</a> and we’ll book the planning call.</p>
-        <button type="button" class="copy-email" data-copy={email}>Copy</button>
-      </div>
     </div>
   </section>
 </Base>
