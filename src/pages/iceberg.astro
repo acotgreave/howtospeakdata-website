@@ -12,7 +12,7 @@ import shareImage from '../assets/iceberg-share.jpg';
   <div class="wrap">
     <p class="kicker">Slide clichés, fixed</p>
     <h1>The iceberg slide: they don't float like that</h1>
-    <p class="sub">The iceberg is an overused slide cliché, and it's nearly always drawn wrong. Put your iceberg slide in this simulator and let physics tell you how bad (or good) it is.</p>
+    <p class="sub">The iceberg is an overused slide cliché, and it's nearly always drawn wrong. Put your iceberg slide in this simulator and let physics tell you how bad (or good) it is. This is a remix of <a href="https://joshdata.me/iceberger.html">Iceberger</a> by Josh Tauberer.</p>
 
     <div class="controls">
       <ol class="steps">
@@ -515,4 +515,7 @@ setMode('empty');size();requestAnimationFrame(loop);openShare();
 .ice .smallnote{font-size:15px;color:var(--muted)}
 .ice .credit{max-width:820px}
 @media (prefers-reduced-motion:reduce){.ice *{transition:none!important;animation:none!important}}
+
+.ice-top .sub a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.ice-top .sub a:hover{color:var(--sky-light)}
 </style>
