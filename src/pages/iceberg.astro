@@ -9,7 +9,8 @@ import shareImage from '../assets/iceberg-share.jpg';
 >
 <div class="ice" id="ice" data-mode="empty">
 <div class="ice-top">
-  <div class="wrap">
+  <div class="ice-wrap ice-grid">
+   <div class="ice-side">
     <p class="kicker">Slide clichés, fixed</p>
     <h1>The iceberg slide: they don't float like that</h1>
     <p class="sub">The iceberg is an overused slide cliché, and it's nearly always drawn wrong. Put your iceberg slide in this simulator and let physics tell you how bad (or good) it is. This is a remix of <a href="https://joshdata.me/iceberger.html">Iceberger</a> by Josh Tauberer.</p>
@@ -38,12 +39,15 @@ import shareImage from '../assets/iceberg-share.jpg';
           <button id="shareBtn" class="primary" hidden>Share link</button>
         </div>
       </div>
-      <div class="sharebox" id="sharebox" hidden>
-        <p id="shareNote"></p>
-        <div class="sharerow" id="shareRow"><input id="shareUrl" readonly aria-label="Share link"><button id="copyBtn" class="primary">Copy link</button></div>
-      </div>
     </div>
+   </div>
 
+   <div class="ice-main">
+    <div class="sharebox" id="sharebox" hidden>
+      <button id="shareClose" class="shareclose" aria-label="Close">×</button>
+      <p id="shareNote"></p>
+      <div class="sharerow" id="shareRow"><input id="shareUrl" readonly aria-label="Share link"><button id="copyBtn" class="primary">Copy link</button></div>
+    </div>
     <div class="stage" id="stageBox">
       <canvas id="cv" aria-label="Iceberg simulation"></canvas>
       <div class="drop" id="drop">
@@ -68,6 +72,7 @@ import shareImage from '../assets/iceberg-share.jpg';
       </div>
       <p id="rtext">Share of the iceberg above water.</p>
     </div>
+   </div>
   </div>
 </div>
 
@@ -240,13 +245,15 @@ function step(b,dt){
 function aboveShare(poly,y0){const S=clipBelow(poly,y0);return 1-(S.length>2?props(S).A:0)/props(poly).A}
 
 /* ---------- view ---------- */
-function fit(bx){const s=Math.min(W/bx.w,H/bx.h);return{s,ox:W/2-(bx.x+bx.w/2)*s,oy:H/2-(bx.y+bx.h/2)*s}}
+function fit(bx){const s=Math.min(W/bx.w,H/bx.h),slack=W-bx.w*s,nudge=bx.shift&&wideMQ.matches&&slack>0?Math.min(slack/2,W*0.18):0;return{s,ox:W/2-(bx.x+bx.w/2)*s+nudge,oy:H/2-(bx.y+bx.h/2)*s}}
 const ease=t=>t<0?0:t>1?1:t*t*(3-2*t);
 function view(){if(!fromBox)return fit(box);const t=ease((performance.now()-t0-450)/1000),a=fit(fromBox),b=fit(box);
   return{s:a.s+(b.s-a.s)*t,ox:a.ox+(b.ox-a.ox)*t,oy:a.oy+(b.oy-a.oy)*t}}
-function size(){const w=cv.parentElement.clientWidth,h=Math.round(Math.max(340,Math.min(innerHeight*0.66,w*0.58)));
+function size(){const w=cv.parentElement.clientWidth,hd=document.querySelector('body > header')?.offsetHeight||0;
+  // wide screens: the canvas sits beside the controls and fills the screen's height; never smaller than the stacked layout's
+  const stacked=Math.max(340,Math.min(innerHeight*0.66,w*0.58)),h=Math.round(wideMQ.matches?Math.max(stacked,Math.min(innerHeight-hd-56,w*0.8)):stacked);
   dpr=devicePixelRatio||1;W=w;H=h;cv.style.height=h+'px';cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
-const ro=new ResizeObserver(size);ro.observe(cv.parentElement);
+const wideMQ=matchMedia('(min-width:1100px)');const ro=new ResizeObserver(size);ro.observe(cv.parentElement);addEventListener('resize',size);
 function toWorld(e){const r=cv.getBoundingClientRect(),v=view();return[(e.clientX-r.left-v.ox)/v.s,(e.clientY-r.top-v.oy)/v.s]}
 
 /* ---------- modes ---------- */
@@ -409,11 +416,12 @@ $('shareBtn').addEventListener('click',()=>{if(!ghost)return;const code=encodeSh
   history.replaceState(null,'','#'+code);$('shareUrl').value=location.href;$('shareRow').hidden=false;
   $('shareNote').textContent='Anyone with this link sees the shape float. It holds only the outline and sea line, not your picture.';
   $('sharebox').hidden=false;$('copyBtn').click()});
+$('shareClose').addEventListener('click',()=>{$('sharebox').hidden=true;$('shareBtn').focus()});
 $('copyBtn').addEventListener('click',()=>{const u=$('shareUrl'),b=$('copyBtn');const ok=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy link',1800)};
   try{navigator.clipboard.writeText(u.value).then(ok,()=>u.select())}catch(e){u.select()}});
 function fitBox(P,wy,b){const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),R=b.R;
   const l=Math.min(Math.min(...xs),b.x-1.25*R),r=Math.max(Math.max(...xs),b.x+1.25*R),t=Math.min(Math.min(...ys),wy-1.15*R),bt=Math.max(Math.max(...ys),wy+1.55*R);
-  return{x:l-R*.1,y:t-R*.1,w:r-l+R*.2,h:bt-t+R*.2}}
+  return{x:l-R*.1,y:t-R*.1,w:r-l+R*.2,h:bt-t+R*.2,shift:true}}
 function openShare(){const h=location.hash.slice(1);if(!h||h===lastHash)return;const s=decodeShape(h);if(!s)return;lastHash=h;
   img=null;work=null;det=null;seed=null;fromSlide=s.kind==='s';waterY=s.water;init=s.P;ghost=s.P;ghostLabel=fromSlide?'How the slide drew it':'How it was drawn';
   $('l1').textContent=fromSlide?'The slide':'As drawn';slideAbove=aboveShare(s.P,waterY);body=makeBody(s.P);box=fitBox(s.P,waterY,body);fromBox=null;imgAlpha=0;
@@ -518,4 +526,29 @@ setMode('empty');size();requestAnimationFrame(loop);openShare();
 
 .ice-top .sub a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 .ice-top .sub a:hover{color:var(--sky-light)}
+
+/* layout: stacked on small screens; on wide screens the controls sit in a column beside a full-height canvas */
+.ice-wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+.ice-main{position:relative}
+@media(min-width:1100px){
+  .ice-top{padding:28px 0}
+  .ice-wrap{max-width:1480px}
+  .ice-grid{display:grid;grid-template-columns:minmax(300px,350px) minmax(0,1fr);gap:36px;align-items:start}
+  .ice-top .kicker{margin-bottom:14px}
+  .ice-top h1{font-size:2.35rem;margin-bottom:16px}
+  .ice-top .sub{font-size:17px;margin-bottom:22px}
+  .ice .controls{padding:14px;margin:0}
+  .ice .steps{grid-template-columns:1fr;gap:8px}
+  .ice .step{min-height:50px}
+  .ice .tools{margin-top:16px;gap:12px}
+  .ice .tools .msg{flex-basis:100%;font-size:15px}
+  .ice .result{position:absolute;left:18px;top:18px;width:min(360px,45%);margin:0;padding:16px 18px;gap:8px;background:rgba(11,18,32,.84);backdrop-filter:blur(6px);box-shadow:0 8px 30px rgba(0,0,0,.3)}
+  .ice .result h2{font-size:1.15rem}
+  .ice .result p{font-size:14px;line-height:1.4}
+  .ice .bars{font-size:14px}
+  .ice .bars .t{height:16px}
+  .ice .ice-main .sharebox{position:absolute;top:18px;right:18px;z-index:2;width:min(440px,55%);margin:0;box-shadow:0 10px 34px rgba(0,0,0,.35)}
+}
+.ice .sharebox{position:relative;margin:0 0 12px;padding-right:48px}
+.ice .shareclose{position:absolute;top:6px;right:6px;min-height:36px;width:36px;padding:0;justify-content:center;font-size:22px;border:0;color:#14336B}
 </style>
