@@ -18,6 +18,16 @@ site:
   # Leave as "" to turn analytics off.
   cloudflare_analytics_token: "41337983f3f54d2e83d8a276ec716981"
 
+# News banner: a thin strip above the menu on every page. Set text to "" to hide it.
+#   tag: the small label at the start (leave "" for none)   url: where the whole strip goes
+#   until: last day it shows (YYYY-MM-DD). The site rebuilds daily, so it disappears the day after.
+news:
+  until: "2027-01-15"
+  tag: "New"
+  text: "Gutfeel, my daily chart game, is about to open for beta testing."
+  link_label: "Sign up to beta test →"
+  url: "https://playgutfeel.com/?src=howtospeakdata"
+
 links:
   book: https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1p0qUydPTMO3RcjmcLY5Vw37-KiAuzNtrpuIF1clypBsru3p6l2uKK_EcFu4OqUElF9TsqWOcq
   newsletter: https://howtospeakdata.substack.com/

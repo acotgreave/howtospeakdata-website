@@ -4,6 +4,7 @@ import '../styles/site.css';
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Header from '../components/Header.astro';
+import NewsBanner from '../components/NewsBanner.astro';
 import Footer from '../components/Footer.astro';
 import ContactBand from '../components/ContactBand.astro';
 import hero from '../assets/photos/keynote-leadership.jpg';
@@ -67,6 +68,7 @@ const person = {
   </head>
   <body>
     <a href="#main" class="skip-link">Skip to content</a>
+    <NewsBanner />
     <Header hasContact={contact !== false} />
     <main id="main">
       <slot />

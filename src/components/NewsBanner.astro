@@ -1,0 +1,32 @@
+---
+// The news strip above the menu, from news: in site.yaml. Hidden when news.text is "" or after news.until.
+import { site, href } from '../lib/site';
+const n = site.news;
+const url = n?.url ? href(n.url) : '';
+// until is the last day shown, in UK time; checked at build time (the site rebuilds daily).
+const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/London' });
+const live = !!n?.text && (!n.until || String(n.until) >= today);
+const external = /^https?:/.test(url);
+---
+{live && (
+  <a class="news" href={url || undefined} {...(external ? { target: '_blank', rel: 'noopener' } : {})}>
+    <span class="wrap news__inner">
+      {n.tag && <span class="news__tag">{n.tag}</span>}
+      <span class="news__text">{n.text}</span>
+      {n.link_label && <span class="news__link">{n.link_label}</span>}
+    </span>
+  </a>
+)}
+
+<style>
+  .news { display: block; background: var(--ink); color: var(--white); font-size: 16px; line-height: 1.4; }
+  .news:hover { text-decoration: none; color: var(--white); }
+  .news__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px; padding-top: 10px; padding-bottom: 10px; text-align: center; }
+  .news__tag {
+    font-family: var(--font-display); font-weight: 700; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    background: var(--sky); color: var(--ink); padding: 3px 9px; border-radius: 999px;
+  }
+  .news__link { font-family: var(--font-display); font-weight: 600; font-size: 15px; color: var(--sky-light); white-space: nowrap; }
+  .news:hover .news__link { text-decoration: underline; }
+  @media (max-width: 760px) { .news { font-size: 15px; } }
+</style>
