@@ -43,7 +43,7 @@ links:
 hero:
   eyebrow: "Andy Cotgreave: Keynote Speaker on AI and data"
   heading: "Help your people enjoy, not endure, data."
-  sub: "Your teams have important things to say with data. AI can make the charts, but it can't make anyone care. I'll help your teams say it so people listen, understand and remember, using ideas from science, history and philosophy. Whether it's a keynote, a workshop, a partnership or a private project, your people will leave informed, educated and entertained."
+  sub: "AI can now make your charts, but it can't make anyone care. I'll help your teams share insights so people listen, understand and remember, using ideas from science, history and philosophy. Whether it's a keynote, a workshop, a partnership or a private project, your people will leave informed, educated and entertained."
   # Photo collage (1–3 photos): the first is the large tile on the left; with 3, the other two stack on the right.
   #   image: a file name in src/assets/photos/   position: crop focus ("x% y%")
   #   zoom: optional, e.g. 1.3 to enlarge the photo within its tile
@@ -86,7 +86,7 @@ speaking:
   sub: "Your audience has heard plenty about data and AI. What they rarely get is a talk that is entertaining, surprising and useful the next morning. Every keynote is tailored to your audience, your sector and your theme, in person or online."
   photo: { file: keynote-leadership.jpg, alt: "Andy Cotgreave giving a keynote on stage", position: "45% 40%" }
   talks_heading: "Start with a favourite, or build your own"
-  talks_lede: "These are the three talks organisers ask for most. I can also mix ideas from them, or shape a talk around your theme and your audience."
+  talks_lede: "These are the talks organisers ask for most. I can also mix ideas from them, or shape a talk around your theme and your audience."
   emcee:
     heading: "Need a host as well?"
     text: "I emcee events too. I hosted Iron Viz live in front of 8,000 people, and if your event needs one voice holding two days together, that's a real skill and I have it."
@@ -113,8 +113,10 @@ speaking:
   form_heading: "Got a date in mind?"
   form_text: "Tell me about your event and I'll come back to you by email. If you'd like to talk it through first, book a call."
 
-# Each talk gets its own page at /speaking/<slug>/
+# Each talk gets its own page at /speaking/<slug>/, and a card on the Speaking page
+# (the three video cards under "Start with a favourite, or build your own").
 #   outcome: completes the sentence "Your audience leaves…"
+#   card:    optional overrides for the Speaking page card only (title, lead, outcome, alt, position, fit)
 #   video: optional YouTube link   image: optional photo in src/assets/photos/
 talks:
   - slug: human-insight
@@ -160,30 +162,28 @@ talks:
     video_caption: "Data Decoded, Manchester 2025"
     image: keynote-datadecoded.jpg
     card: { alt: "Play: Nothing Is New in Analytics at Data Decoded Manchester", position: "50% 55%" }
-  - slug: beautiful-science-of-data-visualisation
-    title: "The Beautiful Science of Data Visualisation"
-    description: "A keynote by Andy Cotgreave on data visualisation as a language: how we see, why every chart is an opinion, and the obligation not to deceive."
-    hook: "“Words divide, pictures unite.” Otto Neurath wrote that in 1931, and it is still the best argument for visualising data."
-    outcome: "seeing every chart as a choice, and equipped to make better ones."
+  - slug: clear-and-presentation-danger
+    title: "Clear and Presentation Danger"
+    description: "A keynote by Andy Cotgreave on presenting data so it lands: how data storytelling works, the crimes committed against charts in meetings, and how to make your data look amazing."
+    hook: "You know the feeling. You're in a meeting, the presenter is sharing data-driven insights, and it makes no sense. The data isn't the problem. The way it's presented is."
+    outcome: "able to present data so people listen, understand and remember."
     paragraphs:
-      - "A guided tour of data visualisation as a language: how your cognitive system works, why it is both badly flawed and quietly astonishing, and how preattentive attributes act as the atoms of every chart."
-      - "Your audience meets Barbeu-Dubourg, Priestley and Playfair along the way, and confronts one uncomfortable truth: every chart is a choice, and every choice an opinion."
+      - "The last mile of data analytics is how you present it. Your investment in people and technology means nothing if the insight doesn't reach the people who make the decisions."
+      - "I've sat through thousands of meetings and seen many crimes committed against data, and committed plenty myself. This entertaining keynote shows how data storytelling works, and that designing charts for meetings, presentations and keynotes is a skill anyone can learn."
     takeaways:
-      - "Accept that data graphics are opinionated, never neutral"
-      - "Take advantage of how the human cognitive system really works"
-      - "Use preattentive attributes, the atoms of every chart"
-      - "Stand on the shoulders of 300 years of visualisation pioneers"
-      - "Hold yourself to the obligation not to deceive"
-    best_for: "Analysts, designers and any team whose charts have to persuade."
-    video: ""
-    image: ""
-    # The Speaking page card shows Clear and Presentation Danger; this talk page still describes the Beautiful Science talk.
+      - "Treat the last mile of analytics, the presentation, as seriously as the analysis"
+      - "Spot the common crimes against data in meetings and slides"
+      - "Design charts for the room, not for the analysis"
+      - "Build a data story your audience remembers"
+      - "Make your data look amazing with a little bit of effort"
+    best_for: "Analysts, data teams and anyone who presents data to stakeholders."
+    video: https://youtu.be/dSt1VXKU2I0
+    video_caption: "Crunch Conference, Budapest 2019"
+    image: clear-and-presentation-danger.jpg
+    # The Speaking page card. lead + outcome replace "Your audience leaves …" on the card only.
     card:
-      title: "Clear and Presentation Danger"
       lead: "Your audience will never present data badly again"
-      outcome: "in this entertaining, informative look at data presentations."
-      video: https://youtu.be/dSt1VXKU2I0
-      image: clear-and-presentation-danger.jpg
+      outcome: "in this entertaining, informative look at how data storytelling works."
       alt: "Play: Clear and Presentation Danger, a talk by Andy Cotgreave"
       fit: contain
 
@@ -232,11 +232,17 @@ testimonials:
     name: "Marcos Monteiro - CEO Veezoo"
 
 
-# file: a file name in src/assets/logos/  ·  height in px
+# Homepage logo strip: these conference logos first, then the brands from
+# partnerships.brands, then the training customers from workshops.customers.
+partnered_with_heading: "Partnered with"
+
+# Conference logos. Shown on the homepage strip and, under "Spoken at", on the Speaking page.
+# file: a file name in src/assets/logos/  ·  height in px  ·  home: false keeps it off the homepage
 spoken_at:
   - file: tableau.png
     alt: "Tableau Conference"
     height: 30
+    home: false
   - file: disc-2026.svg
     alt: "DISC 2026"
     height: 64
@@ -298,12 +304,12 @@ books:
 about_home:
   eyebrow: "About Andy"
   heading: "Twenty years of getting people to enjoy data."
-  text: "I spent 15 years at Tableau helping analysts, executives and teams turn confusing numbers into decisions, and co-wrote <em>The Big Book of Dashboards</em> and <em>Dashboards That Deliver</em>. Now I work independently on what AI means for the humans in the room."
+  text: "I started writing software 30 years ago, focusing on design an user experience. 20 years ago I became a data analyst. I joined Tableau in 2011, where I helped analysts, executives and teams turn confusing numbers into decisions. I co-wrote <em>The Big Book of Dashboards</em> and <em>Dashboards That Deliver</em>. Now I work independently on what AI means for the humans in the room."
   facts:
     - label: "On stage"
       text: "Keynotes at Data Innovation Summit, Big Data LDN, Compass AI &amp; Tech Summit, Data Decoded, Tableau Conference and Hex Prompt. Emcee of Iron Viz."
     - label: "Worked with"
-      text: "Hex, ThoughtSpot, Ridge, Veezoo, Tonic, Golden, Infotopics, DataCamp and Multiverse."
+      text: "Golden Analytics, Hex, ThoughtSpot, Ridge, Veezoo, Tonic, Infotopics, DataCamp and Multiverse."
   learn_label: "Learn with me"
 
 about:
@@ -324,7 +330,7 @@ partnerships:
   description: "Reach 20,000+ data people through The AI Analyst? live show, the How To Speak Data newsletter, or a keynote for your customers. Partner with Andy Cotgreave."
   eyebrow: "Brand partnerships"
   heading: "Put your product in front of data people."
-  sub: "You've built something great. The hard part is getting analysts, data leaders and the people who buy for them to notice. I'll introduce your product in my own voice, to an audience that already trusts it."
+  sub: "You've built something great. The hard part is getting analysts, data leaders and the procurement teams to notice. I'll introduce your product in my own voice, to an audience that already trusts it."
   photo: { file: tonic-fabricate.jpg, alt: "Andy Cotgreave presenting Tonic Fabricate in a sponsored video from his studio", position: "50% 40%" }
   audience_heading: "Who you reach"
   audience:
@@ -332,15 +338,20 @@ partnerships:
       label: "LinkedIn followers"
     - value: "2,300+"
       label: "subscribers to the How To Speak Data newsletter"
-  audience_note: "Seniority, industries, reach per episode and past campaign results are in the media kit. Ask and I'll send it."
+  # Basic HTML allowed; #contact jumps to the enquiry form at the bottom of the page.
+  audience_note: "More details are in my <a href=\"#contact\">media kit</a>."
   formats_heading: "Ways to work together"
+  # link: an example of past work, shown under the text. Leave url as "" to hide it.
   formats:
     - title: "An episode of The AI Analyst?"
       text: "A livestreamed conversation, a product demo, or a live test of your tool. Promoted to registrants, clipped for LinkedIn and recapped in the newsletter."
+      link: { label: "Example: The future of data is fake, with Tonic.ai →", url: "https://www.youtube.com/watch?v=9gOOigKYIcM" }
     - title: "A newsletter feature"
       text: "A sponsored slot or a deep-dive in How To Speak Data, written by me, about what your product does well."
+      link: { label: "Example: 5 lessons from Hex Prompt →", url: "https://howtospeakdata.substack.com/p/5-lessons-from-hex-prompt-that-apply" }
     - title: "A webinar or keynote"
       text: "For your customers, your community or your launch event. Your audience, my talk."
+      link: { label: "Example: my ThoughtSpot webinar →", url: "https://www.thoughtspot.com/blog/is-you-ai-analyst-lying-andy-cotgreave-webinar-recap" }
   formats_note: "Every package is tailored. Rates on request."
   brands_heading: "Brands I've worked with"
   # Logos in src/assets/logos (from the media kit). height is in px on desktop; it scales down on phones.
@@ -366,7 +377,7 @@ mentoring:
   description: "Private, 1:1 mentoring for senior leaders with a high-stakes presentation: the story, the data slides and the delivery. By application."
   eyebrow: "1:1 mentoring"
   heading: "Your next big presentation has to land. Let's make sure it does."
-  sub: "A board update, a company all-hands, a conference keynote, an investor day. When the numbers matter and the room matters, you shouldn't be rehearsing alone. I work privately with senior leaders on the story, the slides and the delivery."
+  sub: "A board update, a company all-hands, a conference keynote, an investor day. When the numbers matter and the room matters, you shouldn't be rehearsing alone. I work privately with senior leaders on story, slides and delivery."
   photo: { file: ironviz-selfie.jpg, alt: "Andy Cotgreave and Archana on the Iron Viz stage, with a cheering crowd behind them", position: "55% 50%" }
   work_heading: "What we work on"
   work:
@@ -467,7 +478,11 @@ learn:
   eyebrow: "Learn with me"
   heading: "Love charts? Start here."
   sub: "Two shows, a newsletter, two books and a daily game."
+  # The Gutfeel panel at the top of the Learn page, in the game's own colours.
   gutfeel:
+    eyebrow: "A daily chart game"
     title: "Gutfeel"
-    text: "A daily game that tests how well your eyes read a chart."
+    text: "A daily game that tests how well your eyes read a chart. Guess the numbers behind bars, lines and pies, by eye alone. It gets harder through the week."
+    play_label: "Play today's Gutfeel"
     play_url: https://gutfeel.howtospeakdata.com/
+    science_label: "The science behind it →"

@@ -26,7 +26,7 @@ const logos = import.meta.glob<{ default: ImageMetadata }>('../assets/logos/*', 
             <p class="figure"><strong>{a.value}</strong>{a.label}</p>
           ))}
         </div>
-        <p class="lede">{p.audience_note}</p>
+        <p class="lede" set:html={p.audience_note} />
       </div>
       <div>
         <p class="eyebrow">{p.brands_heading}</p>
@@ -48,9 +48,10 @@ const logos = import.meta.glob<{ default: ImageMetadata }>('../assets/logos/*', 
       <h2 class="h2">{p.formats_heading}</h2>
       <div class="three-col three-col--wide">
         {p.formats.map((f: any) => (
-          <div class="tile">
+          <div class="tile tile--way">
             <h3 class="h3">{f.title}</h3>
             <p>{f.text}</p>
+            {f.link?.url && <a href={f.link.url} target="_blank" rel="noopener" class="tile__link">{f.link.label}</a>}
           </div>
         ))}
       </div>

@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Feeds from '../components/Feeds.astro';
 import Books from '../components/Books.astro';
-import { site, page } from '../lib/site';
+import { site, page, asset } from '../lib/site';
 const l = site.learn;
 ---
 <Base title={l.title} description={l.description}>
@@ -11,7 +11,25 @@ const l = site.learn;
     <a href={site.links.newsletter} target="_blank" rel="noopener" class="btn btn--lg btn--primary btn--on-dark">Get the newsletter</a>
   </PageHero>
 
-  <section id="content" class="section">
+  <style is:inline set:html={`@font-face { font-family: 'Bricolage Grotesque'; font-weight: 800; font-display: swap; src: url(${asset('fonts/bricolage-800-latin.woff2')}) format('woff2'); }`}></style>
+  <section id="gutfeel" class="section gf-section">
+    <div class="wrap">
+      <div class="gf-panel">
+        <img class="gf-panel__bg" src={asset('gutfeel-bg.svg')} alt="" aria-hidden="true">
+        <div class="gf-panel__text">
+          <p class="eyebrow">{l.gutfeel.eyebrow}</p>
+          <h2 class="gf-panel__word">{l.gutfeel.title.toLowerCase()}</h2>
+          <p class="gf-panel__lede">{l.gutfeel.text}</p>
+          <div class="btn-row">
+            <a href={l.gutfeel.play_url} target="_blank" rel="noopener" class="btn btn--lg gf-btn">{l.gutfeel.play_label}</a>
+            <a href={page('gutfeel')} class="gf-link">{l.gutfeel.science_label}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="content" class="section section--alt">
     <div class="wrap">
       <p class="eyebrow">Latest</p>
       <h2 class="h2 content__h2">{site.content.heading}</h2>
@@ -19,7 +37,7 @@ const l = site.learn;
     </div>
   </section>
 
-  <section id="books" class="section section--alt">
+  <section id="books" class="section">
     <div class="wrap">
       <p class="eyebrow">Books</p>
       {site.books_intro && <p class="lede books__intro">{site.books_intro}</p>}
@@ -27,15 +45,39 @@ const l = site.learn;
     </div>
   </section>
 
-  <section class="section section--bordered">
-    <div class="wrap">
-      <p class="eyebrow">A game</p>
-      <h2 class="h2">{l.gutfeel.title}</h2>
-      <p class="lede">{l.gutfeel.text}</p>
-      <div class="btn-row">
-        <a href={l.gutfeel.play_url} target="_blank" rel="noopener" class="btn btn--primary">Play today's Gutfeel</a>
-        <a href={page('gutfeel')} class="btn btn--outline">The science behind it</a>
-      </div>
-    </div>
-  </section>
 </Base>
+
+<style>
+  /* Gutfeel panel: the game's cream paper, ink wordmark and chart collage, framed like the site's cards. */
+  .gf-section { padding-bottom: 72px; }
+  .gf-panel {
+    position: relative; isolation: isolate; overflow: hidden;
+    background: #F6F1E7; border: 1px solid var(--hairline); border-radius: var(--radius-media);
+    padding: 56px 56px 60px; min-height: 340px; display: flex; align-items: center;
+  }
+  /* the collage sits on the right and fades out behind the text */
+  .gf-panel__bg {
+    position: absolute; top: 0; right: 0; bottom: 0; z-index: -1; width: 52%; height: 100%;
+    object-fit: cover; object-position: right center; opacity: .6; pointer-events: none;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 35%);
+    mask-image: linear-gradient(to right, transparent, #000 35%);
+  }
+  .gf-panel__text { max-width: 500px; }
+  .gf-panel__word {
+    font-family: 'Bricolage Grotesque', var(--font-display); font-weight: 800;
+    font-size: clamp(3rem, 7vw, 4.6rem); line-height: 0.95; letter-spacing: -0.035em;
+    color: #1B1B1F; margin: 4px 0 18px;
+  }
+  .gf-panel__lede { font-size: 19px; line-height: 1.55; color: var(--body); margin-bottom: 28px; }
+  .gf-panel .btn-row { align-items: center; gap: 16px 28px; }
+  .gf-btn { background: #1B1B1F; color: #F6F1E7; border-color: #1B1B1F; }
+  .gf-btn:hover { background: #1F5FA8; border-color: #1F5FA8; color: #fff; }
+  .gf-link { font-family: var(--font-display); font-weight: 600; font-size: 16px; color: #1F5FA8; }
+
+  @media (max-width: 760px) {
+    .gf-section { padding-bottom: 48px; }
+    .gf-panel { padding: 32px 24px 36px; min-height: 0; }
+    .gf-panel__bg { width: 100%; opacity: .1; -webkit-mask-image: none; mask-image: none; }
+    .gf-panel__lede { font-size: 17px; }
+  }
+</style>

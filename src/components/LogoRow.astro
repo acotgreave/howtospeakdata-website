@@ -1,19 +1,35 @@
 ---
-// "Spoken at" logos from site.yaml, shown flat. Sizes scale down on phones (see .logos in site.css).
+// Logo strip from site.yaml, shown flat. Sizes scale down on phones (see .logos in site.css).
+//   default:      conference logos (spoken_at), labelled "Spoken at"  (Speaking page)
+//   partnered:    conferences, then partnership brands, then training customers  (homepage)
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { site, pick } from '../lib/site';
 type Img = { default: ImageMetadata };
 const logos = import.meta.glob<Img>('../assets/logos/*', { eager: true });
-interface Props { label?: string }
-const { label = 'Spoken at' } = Astro.props;
+interface Props { label?: string; partnered?: boolean }
+const { partnered = false, label = partnered ? site.partnered_with_heading : 'Spoken at' } = Astro.props;
+
+// Brand and training logos are sized for the larger Partnerships/Workshops grids (shown at 0.8×);
+// this strip shows logos at 0.7×, so scale them up to keep their visual size.
+const fromGrid = (l: any) => ({ ...l, height: Math.round(l.height * 0.8 / 0.7) });
+let list: any[] = site.spoken_at;
+if (partnered) {
+  list = [
+    ...site.spoken_at.filter((l: any) => l.home !== false),
+    ...site.partnerships.brands.map(fromGrid),
+    ...site.workshops.customers.map(fromGrid),
+  ];
+  const seen = new Set<string>();
+  list = list.filter((l) => !seen.has(l.file) && seen.add(l.file));
+}
 ---
-<div class="logos">
+<div class:list={["logos", { "logos--many": partnered }]}>
   <span class="logos__label">{label}</span>
   <div class="logos__row">
-    {site.spoken_at.map((l: any) => {
+    {list.map((l: any) => {
       const img = pick(logos, l.file).default;
-      return (
+      const logo = (
         <Image
           src={img}
           alt={l.alt}
@@ -23,6 +39,9 @@ const { label = 'Spoken at' } = Astro.props;
           style={`--h: ${l.height}px`}
         />
       );
+      return l.label
+        ? <span class="logos__item">{logo}<span class="logos__name" aria-hidden="true" style={`--h: ${l.height}px`}>{l.label}</span></span>
+        : logo;
     })}
   </div>
 </div>
